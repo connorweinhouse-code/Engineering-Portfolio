@@ -17,13 +17,37 @@
 <script>try{if(localStorage.getItem("cw-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="g-bio" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8v6.4M4.8 8h6.4"/></symbol>
+    <symbol id="g-mech" viewBox="0 0 16 16"><path d="M8 1.8l5.4 3.1v6.2L8 14.2 2.6 11.1V4.9z"/><circle cx="8" cy="8" r="2.2"/></symbol>
+    <symbol id="g-robo" viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="8.5"/><path d="M8 4.5V1.8"/><circle cx="8" cy="1.6" r=".6"/><circle cx="5.8" cy="8.6" r="1.1"/><circle cx="10.2" cy="8.6" r="1.1"/></symbol>
+    <symbol id="g-comp" viewBox="0 0 16 16"><g fill="currentColor" stroke="none"><circle cx="3" cy="3" r="1.1"/><circle cx="8" cy="3" r="1.1"/><circle cx="13" cy="3" r="1.1"/><circle cx="3" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/><circle cx="3" cy="13" r="1.1"/><circle cx="8" cy="13" r="1.1"/><circle cx="13" cy="13" r="1.1"/></g><rect x="6" y="6" width="4" height="4"/></symbol>
+    <symbol id="g-aero" viewBox="0 0 16 16"><path d="M8 1.6 14.2 13.4H1.8z"/><path d="M8 6.4v7"/></symbol>
+    <symbol id="g-soft" viewBox="0 0 16 16"><path d="M5.4 4.4 1.8 8l3.6 3.6M10.6 4.4 14.2 8l-3.6 3.6M9.3 2.8 6.7 13.2"/></symbol>
+    <symbol id="g-lead" viewBox="0 0 16 16"><circle cx="8" cy="3.4" r="1.8"/><circle cx="3.4" cy="12.2" r="1.8"/><circle cx="12.6" cy="12.2" r="1.8"/><path d="M7.1 5 4.4 10.5M8.9 5l2.7 5.5M5.3 12.2h5.4"/></symbol>
+  </defs>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap">
-  <a class="me" href="#intro">Connor Weinhouse</a>
-  <nav id="main-nav" aria-label="Sections"><ul>
-    <li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
-  </ul></nav>
+  <a class="me" href="#intro"><b>Connor Weinhouse</b><small>B.S.E. ECE, Duke ’30</small></a>
+  <nav id="main-nav" aria-label="Sections"><ol>
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#fields">Fields</a></li>
+    <li><a href="#projects">Projects</a>
+      <ol class="sub" aria-label="Case files">
+        <li><a href="#cram">CRAM device</a></li><li><a href="#wildfire">Wildfire model</a></li><li><a href="#iv-pole">Outdoor IV pole</a></li><li><a href="#pos">Restaurant POS</a></li><li><a href="#applied">Applied Companies</a></li><li><a href="#sweeper">Bike-lane sweeper</a></li><li><a href="#robotics">Robotics</a></li><li><a href="#portfolio">This website</a></li><li><a href="#gait">Gait tracker</a></li><li><a href="#tutoring">Math tutoring</a></li>
+      </ol></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol></nav>
+  <div class="rail-foot">
+    <div class="read" aria-hidden="true"><i id="read-bar"></i><span><b id="read-pct">0</b>% exposed</span></div>
+    <p><a href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/connorweinhouse-code" target="_blank" rel="noopener">GitHub</a><a href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="mailto:connor.weinhouse@duke.edu">Email</a></p>
+  </div>
   <button type="button" id="theme-btn">Dark</button>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
 </div></header>
@@ -32,42 +56,65 @@
 
 <section class="hero dark" id="intro" aria-labelledby="intro-title">
   <div class="wrap hero-grid">
-    <div>
-      <h1 id="intro-title">Connor Weinhouse</h1>
+    <div class="hero-copy">
+      <p class="school">Duke University, Pratt School of Engineering</p>
+      <h1 id="intro-title"><span>Connor</span> <span class="ol">Weinhouse</span></h1>
       <p class="statement">Electrical and Computer Engineering student, engineer, researcher, and builder. I build, test, and improve real systems.</p>
-      <p class="glance">Duke University, Pratt School of Engineering, class of 2030. Machine learning concentration, intended second major in Computer Science. Based in Durham, NC.</p>
+      <p class="glance">My work runs from medical devices and mechanical systems to competition robots, computational models, and software: automating a repetitive blood-bank workflow, documenting defense hardware for the shop floor, modeling how the Palisades Fire spread in about a second per run, and building a real-time restaurant ordering system.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        <a class="btn" href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="#contact">Contact</a>
       </div>
+      <p class="seeking">Open to engineering internships, research positions, and part-time or remote roles at startups.</p>
     </div>
-    <img class="portrait" src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000">
+    <div class="side"><div class="rig">
+      <dl class="callouts">
+        <div><dt>Program, B.S.E.</dt><dd>Electrical &amp; Computer Engineering</dd></div>
+        <div><dt>Concentration</dt><dd>Machine learning</dd></div>
+        <div><dt>Intended second major</dt><dd>Computer Science</dd></div>
+        <div><dt>Class of</dt><dd>2030</dd></div>
+        <div><dt>Based</dt><dd>Durham, NC</dd></div>
+      </dl>
+      <figure class="finder"><img src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000"></figure>
+    </div>
+    <ul class="proof" aria-label="Highlights">
+      <li><a href="#cram-impact"><b>Provisional patent</b><span>CRAM device, App. 63/873,185</span></a></li>
+      <li><a href="#cram-impact"><b>AABB 2026</b><span>Presented the CRAM</span></a></li>
+      <li><a href="#wildfire"><b>arXiv preprint</b><span>First author, wildfire model</span></a></li>
+      <li><a href="#robotics"><b>3rd place</b><span>FTC SoCal Regionals</span></a></li>
+    </ul></div>
   </div>
-  <div class="trails"><svg id="trails" role="group" aria-label="My projects from 2022 to now, drawn as light trails" preserveAspectRatio="none"></svg></div>
-  <div class="wrap trail-ui">
-    <div class="readout" id="readout" aria-live="polite" aria-atomic="true"></div>
-    <div>
-      <div class="shutter"><label for="shutter"><span>Shutter open until</span><output id="shutter-out" for="shutter">Dec 2026</output></label><input type="range" id="shutter" min="4" max="54" step="1" value="54"></div>
-      <p class="key"><span><i></i>Ongoing</span><span><i class="off"></i>Finished</span><span>Longer trail, longer project</span></p>
+  <div class="scope">
+    <div class="wrap scope-bar">
+      <h2>Four years, one exposure</h2>
+      <div class="chips" id="chips" role="group" aria-label="Light up one field"></div>
+    </div>
+    <div class="trails"><svg id="trails" role="group" aria-label="My projects from 2022 to now, drawn as light trails" preserveAspectRatio="none"></svg></div>
+    <div class="wrap trail-ui">
+      <div class="view-img" id="view-img"></div>
+      <div class="readout" id="readout"></div>
+      <div class="controls">
+        <div class="shutter"><label for="shutter"><span>Shutter open until</span><output id="shutter-out" for="shutter">Dec 2026</output></label><input type="range" id="shutter" min="4" max="54" step="1" value="54"></div>
+        <dl class="meter"><div><dt>Projects in frame</dt><dd id="m-count">10</dd></div><div><dt>Still running</dt><dd id="m-on">5</dd></div><div><dt>Combined exposure</dt><dd id="m-sum"></dd></div></dl>
+        <p class="key"><span><i></i>Ongoing</span><span><i class="off"></i>Finished</span><span><i class="dot"></i>Milestone</span></p>
+      </div>
     </div>
   </div>
-  <div class="proof"><div class="wrap"><ul aria-label="Highlights">
-    <li><a href="#cram-impact"><b>Provisional patent</b><span>CRAM device, App. 63/873,185</span></a></li>
-    <li><a href="#cram-impact"><b>AABB 2026</b><span>Presented the CRAM</span></a></li>
-    <li><a href="#wildfire"><b>arXiv preprint</b><span>First author, wildfire model</span></a></li>
-    <li><a href="#robotics"><b>3rd place</b><span>FTC SoCal Regionals</span></a></li>
-  </ul></div></div>
 </section>
 
-<section class="sec" id="projects" aria-labelledby="projects-title"><div class="wrap">
+<section class="sec" id="fields" aria-labelledby="fields-title"><div class="wrap">
+  <div class="sec-head"><h2 id="fields-title">What I work on</h2><p class="lead">Each field has a symbol. You’ll see them on every project so you can find the evidence that matters to you.</p></div>
+  <div class="legend"><div class="lg"><svg class="sym" aria-hidden="true"><use href="#g-bio"/></svg><h3>Biomedical devices</h3><p>Clinical workflow analysis, device design, and product-quality testing.</p><ul><li><a href="#cram">CRAM resuspension device</a></li><li><a href="#iv-pole">Outdoor IV pole</a></li><li><a href="#gait">Gait-analysis tracker</a></li></ul></div><div class="lg"><svg class="sym" aria-hidden="true"><use href="#g-mech"/></svg><h3>Mechanical &amp; aerospace</h3><p>SolidWorks, Fusion 360, fabrication drawings, change control, and mechanisms.</p><ul><li><a href="#applied">Applied Companies internship</a></li><li><a href="#cram-design">CRAM rack-and-pinion drive</a></li><li><a href="#sweeper">InvenTeam bike-lane sweeper</a></li><li><a href="#iv-pole">IV pole clamp and base</a></li></ul></div><div class="lg"><svg class="sym" aria-hidden="true"><use href="#g-robo"/></svg><h3>Robotics</h3><p>Competition robots designed, built, and iterated on a season clock, plus team leadership.</p><ul><li><a href="#robotics">FTC 19198 &amp; VEX 54545X</a></li><li><a href="#sweeper">Autonomous sweeper concept</a></li></ul></div><div class="lg"><svg class="sym" aria-hidden="true"><use href="#g-comp"/></svg><h3>Computational modeling</h3><p>Python, geospatial satellite data, model calibration, and uncertainty analysis.</p><ul><li><a href="#wildfire">Palisades Fire spread model</a></li><li><a href="#gait">Gait-analysis tracker</a></li></ul></div><div class="lg"><svg class="sym" aria-hidden="true"><use href="#g-soft"/></svg><h3>Software &amp; real-time systems</h3><p>Full-stack web apps, APIs, databases, and live sync between devices.</p><ul><li><a href="#pos">Real-time restaurant POS</a></li><li><a href="#portfolio">This website</a></li></ul></div></div>
+</div></section>
+
+<section class="sec" id="projects" aria-labelledby="projects-title" style="padding-top:0"><div class="wrap">
   <div class="sec-head">
     <h2 id="projects-title">Projects</h2>
-    <p class="lead">My work runs from medical devices and mechanical systems to competition robots, computational models, and software: automating a repetitive blood-bank workflow, documenting defense hardware for the shop floor, modeling how the Palisades Fire spread in about a second per run, and building a real-time restaurant ordering system.</p>
+    <p class="lead">The full write-up for each project: the problem, my role, the approach, and what the numbers do and don’t show. The CRAM is my largest project, so it comes first.</p>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filter projects by field"></div>
-  <p class="filter-note" id="filter-note" aria-live="polite">Each case file covers the problem, my role, the approach, and what the numbers do and don’t show.</p>
+  <p class="filter-note" id="filter-note" aria-live="polite">Filter by field, or open a case file for the details.</p>
 
 <article class="project featured" id="cram" aria-labelledby="cram-title">
   <div class="span"></div>
@@ -75,10 +122,16 @@
     <div class="shot "><img src="img/cram-front-cutaway.jpg" alt="CAD render, front section view of the CRAM device: a white housing with the motorized roller assembly inside the blood-bag channel." width="1600" height="1031" loading="lazy"></div>
     <div class="p-copy">
       <h3 id="cram-title">Automating cryoprecipitate resuspension</h3>
-      <p class="kind">Biomedical device, provisional patent filed</p>
+      <p class="kind"><span class="syms"></span>Biomedical device, provisional patent filed</p>
       <p class="lead">As co-founder, co-inventor, and owner of CE Bioengineering, I built a motorized roller device that replaces manual blood-bag massaging in cryo production. It was piloted at the UCLA Blood &amp; Platelet Center.</p>
-      <dl class="facts"><dt>Role</dt><dd>Co-founder, co-inventor, owner</dd><dt>Cycle</dt><dd>105 seconds, two bags at a time</dd><dt>Labor</dt><dd>About 8 technician hours a week of manual work removed</dd><dt>Volume</dt><dd>About 50 resuspensions a day at the center</dd><dt>Quality</dt><dd>5 of 5 pools met fibrinogen and Factor VIII thresholds</dd><dt>Built with</dt><dd>CAD, rack-and-pinion drive, motorized roller, custom PCB, Arduino</dd><dt>Patent</dt><dd>Provisional, App. 63/873,185</dd><dt>Status</dt><dd>Presented at AABB 2026</dd></dl>
+      <dl class="facts"><dt>Role</dt><dd>Co-founder, co-inventor, owner</dd><dt>Setting</dt><dd>UCLA Blood &amp; Platelet Center</dd><dt>Built with</dt><dd>CAD, rack-and-pinion drive, motorized roller, custom PCB, Arduino</dd><dt>Patent</dt><dd>Provisional, App. 63/873,185</dd><dt>Status</dt><dd>Presented at AABB 2026</dd></dl>
     </div>
+  </div>
+  <div class="gauges">
+    <div><p class="g-name">Cycle time</p><p class="g-val">105<small>s</small></p><div class="scale" aria-hidden="true"><i style="left:58.3%"></i><span>0</span><span>180 s</span></div><p>Two bags per cycle, the most efficient protocol tested.</p></div>
+    <div><p class="g-name">Labor removed</p><p class="g-val">~8<small>tech-hrs / wk</small></p><p>Repetitive manual resuspension work eliminated.</p></div>
+    <div><p class="g-name">Throughput</p><p class="g-val">~50<small>/ day</small></p><p>Daily resuspensions at the center.</p></div>
+    <div><p class="g-name">Quality control</p><p class="g-val">5/5<small>pools</small></p><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Met or exceeded fibrinogen and Factor VIII thresholds.</p></div>
   </div>
   <ol class="steps" aria-label="From problem to result">
     <li><b>Problem</b><div class="pic"><strong>~50×</strong>per day, by hand</div><p>Technicians massage each cryo bag manually, with repetitive-strain risk.</p></li>
@@ -211,7 +264,7 @@
     <div class="shot white"><img src="img/wf-comparison.png" alt="Three panels: observed burn area, predicted burn area, and a comparison of the two." width="1800" height="440" loading="lazy"></div>
     <div class="p-copy">
       <h3 id="wildfire-title">Mapping the Palisades Fire with a cellular automaton</h3>
-      <p class="kind">Computational research, independent</p>
+      <p class="kind"><span class="syms"></span>Computational research, independent</p>
       <p class="lead">A fast, transparent Python model of wildfire spread that reproduces the final burn scar of the January 2025 Palisades Fire, and an honest account of how certain that fit is. arXiv preprint; currently under peer review at <i>Fire Technology</i>.</p>
       <dl class="facts"><dt>Role</dt><dd>First author, with Jameson Augustin</dd><dt>Result</dt><dd>F1 0.711, 86% recall, 1.22 s per run</dd><dt>Grid</dt><dd>100 m cells</dd><dt>Built with</dt><dd>Python, GeoPandas, NumPy, Sentinel-2, ERA5, Copernicus DEM, VIIRS</dd><dt>Status</dt><dd>Under peer review</dd></dl><div class="btns"><a class="btn" href="https://arxiv.org/abs/2510.09708" target="_blank" rel="noopener">Read the arXiv preprint</a></div>
     </div>
@@ -308,7 +361,7 @@
     <div class="sheet"><p class="big">82 s<small>to attach the pole to a wheelchair</small></p><dl><dt>Design criteria met</dt><dd>5 of 5</dd><dt>Maneuverability</dt><dd>4.8 / 5</dd><dt>Stable on slopes up to</dt><dd>10°</dd><dt>Patients planned for</dt><dd>40+</dd></dl></div>
     <div class="p-copy">
       <h3 id="iv-pole-title">An IV pole that lets children go outside</h3>
-      <p class="kind">First-year engineering design, EGR 101L, with Duke Children’s Hospital</p>
+      <p class="kind"><span class="syms"></span>First-year engineering design, EGR 101L, with Duke Children’s Hospital</p>
       <p class="lead">A wheelchair-attachable IV pole designed for pediatric patients at Duke University Hospital who need to stay connected to an IV when they go outside. It met all five of our design criteria and is heading into hospital compliance testing.</p>
       <dl class="facts"><dt>Role</dt><dd>Physical design, planning, and client coordination</dd><dt>Team</dt><dd>Five first-year engineers</dd><dt>Built with</dt><dd>SolidWorks, rapid prototyping, user testing</dd><dt>Next</dt><dd>Compliance testing, then more units paid for by the hospital</dd></dl>
     </div>
@@ -328,7 +381,7 @@
     <div class="shot "><img src="img/pos-kitchen-phone.jpg" alt="Kitchen display showing table T3 ready for pickup with a highlighted nut allergy note, beside the server’s phone." width="1662" height="874" loading="lazy"></div>
     <div class="p-copy">
       <h3 id="pos-title">A real-time ordering system for a restaurant rush</h3>
-      <p class="kind">Software, engineering take-home, solo build</p>
+      <p class="kind"><span class="syms"></span>Software, engineering take-home, solo build</p>
       <p class="lead">A phone app for servers and a live kitchen display that stay in sync. Servers send orders from the table, the kitchen sees them instantly, and status changes flow back to the server’s phone. I built and deployed it in about ten days, starting with no JavaScript experience.</p>
       <dl class="facts"><dt>Front end</dt><dd>React, Tailwind, PWA</dd><dt>Back end</dt><dd>FastAPI, PostgreSQL</dd><dt>Sync</dt><dd>WebSockets</dd><dt>Offline</dt><dd>Orders are saved on the phone and sent once it reconnects</dd><dt>Timeline</dt><dd>About 10 days</dd></dl><div class="btns"><a class="btn" href="https://serv-pos.onrender.com" target="_blank" rel="noopener">Open the live app</a><a class="btn" href="https://github.com/connorweinhouse-code/serv-pos" target="_blank" rel="noopener">See the code on GitHub</a></div>
     </div>
@@ -396,7 +449,7 @@
     <div class="sheet"><p class="big">90+<small>SolidWorks drawings taken through change control</small></p><dl><dt>Units delivered</dt><dd>7 in 8 weeks</dd><dt>Design errors caught</dt><dd>14</dd><dt>Models simplified</dt><dd>52</dd><dt>Change notices</dt><dd>6</dd></dl></div>
     <div class="p-copy">
       <h3 id="applied-title">Engineering Intern (Aerospace / Mechanical), Applied Companies</h3>
-      <p class="kind">Internship, Santa Clarita, CA</p>
+      <p class="kind"><span class="syms"></span>Internship, Santa Clarita, CA</p>
       <p class="lead">Eight weeks turning designs into documents a production floor can build from, for environmental control systems on defense programs.</p>
       <dl class="facts"><dt>Role</dt><dd>Engineering intern</dd><dt>Programs</dt><dd>4 defense</dd><dt>Built with</dt><dd>SolidWorks, ECNs, fabrication lists, model simplification</dd></dl>
     </div>
@@ -442,7 +495,7 @@
     <div class="shot crop"><img src="img/sweeper-concept.jpg" alt="Concept render of the sweeper robot with two front brushes." width="1137" height="923" loading="lazy"></div>
     <div class="p-copy">
       <h3 id="sweeper-title">Clearing protected bike lanes that street sweepers can’t reach</h3>
-      <p class="kind">Invention, Lemelson-MIT InvenTeam</p>
+      <p class="kind"><span class="syms"></span>Invention, Lemelson-MIT InvenTeam</p>
       <p class="lead">I founded and led a Lemelson-MIT InvenTeam that designed a debris-clearing device for protected bike lanes too narrow for standard street sweepers. We partnered with Los Angeles city officials to deploy it, clearing 4 miles of protected lanes.</p>
       <dl class="facts"><dt>Role</dt><dd>Founder and leader</dd><dt>Team</dt><dd>13 students</dd><dt>Result</dt><dd>4 miles of lanes cleared with LA city officials</dd><dt>Built with</dt><dd>Fusion 360, concept design, sensor selection, patent search, trade study</dd></dl>
     </div>
@@ -467,7 +520,7 @@
     <div class="shot crop"><img src="img/ftc-robot-front.jpg" alt="FTC Team 19198 robot with a 3D-printed intake and Limelight camera." width="608" height="776" loading="lazy"></div>
     <div class="p-copy">
       <h3 id="robotics-title">Competition robotics, from lead engineer to team founder</h3>
-      <p class="kind">FTC and VEX</p>
+      <p class="kind"><span class="syms"></span>FTC and VEX</p>
       <p class="lead">Four years of designing robots on a season clock: I led mechanical design for Crossroads FTC Team 19198 and co-founded an independent VEX team.</p>
       <dl class="facts"><dt>FTC 19198</dt><dd>Lead engineer. 3rd at SoCal Regionals, 23rd of 5,264 teams in autonomous scoring</dd><dt>VEX 54545X</dt><dd>Co-founder. 2024 Judges Award</dd><dt>Built with</dt><dd>Mechanism design, CAD, 3D-printed parts, integration</dd></dl>
     </div>
@@ -491,7 +544,7 @@
     
     <div class="p-copy">
       <h3 id="portfolio-title">This website</h3>
-      <p class="kind">Software and design</p>
+      <p class="kind"><span class="syms"></span>Software and design</p>
       <p class="lead">A portfolio drawn as a long exposure. It’s a static site with no framework, built so that adding a project means adding one line of data and one write-up.</p>
       <dl class="facts"><dt>Role</dt><dd>Direction, content, and build</dd><dt>Built with</dt><dd>HTML, CSS, JavaScript, SVG, canvas, Netlify</dd></dl><div class="btns"><a class="btn" href="https://github.com/connorweinhouse-code/portfolio" target="_blank" rel="noopener">See the code on GitHub</a></div>
     </div>
@@ -506,11 +559,11 @@
 </article>
 <article class="project" id="gait" aria-labelledby="gait-title">
   <div class="span"></div>
-  <div class="minor"><div><h3 id="gait-title">Gait-analysis tracker</h3><p class="kind">Team project, EGR 105L, complete</p></div><div class="p-copy"><p class="lead">A team-built tool for measuring how a person walks. A micro:bit worn on the lower back records motion, and our Python code turns the recordings into measurements of gait. I was responsible for the tilt analysis. We worked in milestones, and all of them are complete.</p><ul class="tags"><li>Python</li><li>micro:bit</li><li>Accelerometer data</li><li>Sprint-based teamwork</li></ul></div></div>
+  <div class="minor"><div><h3 id="gait-title">Gait-analysis tracker</h3><p class="kind"><span class="syms"></span>Team project, EGR 105L, complete</p></div><div class="p-copy"><p class="lead">A team-built tool for measuring how a person walks. A micro:bit worn on the lower back records motion, and our Python code turns the recordings into measurements of gait. I was responsible for the tilt analysis. We worked in milestones, and all of them are complete.</p><ul class="tags"><li>Python</li><li>micro:bit</li><li>Accelerometer data</li><li>Sprint-based teamwork</li></ul></div></div>
 </article>
 <article class="project" id="tutoring" aria-labelledby="tutoring-title">
   <div class="span"></div>
-  <div class="minor"><div><h3 id="tutoring-title">Mathematics Scholars’ Initiative</h3><p class="kind">Founder and outreach lead</p></div><div class="p-copy"><p class="lead">Weekly math tutoring for more than 20 underprivileged students ages 7 to 18. I managed 13 volunteer tutors, and handled recruiting, scheduling, and curriculum support.</p><ul class="tags"><li>Leadership</li><li>Teaching</li><li>Recruiting</li></ul></div></div>
+  <div class="minor"><div><h3 id="tutoring-title">Mathematics Scholars’ Initiative</h3><p class="kind"><span class="syms"></span>Founder and outreach lead</p></div><div class="p-copy"><p class="lead">Weekly math tutoring for more than 20 underprivileged students ages 7 to 18. I managed 13 volunteer tutors, and handled recruiting, scheduling, and curriculum support.</p><ul class="tags"><li>Leadership</li><li>Teaching</li><li>Recruiting</li></ul></div></div>
 </article>
 </div></section>
 
@@ -642,7 +695,7 @@
 </div></section>
 
 </main>
-<footer class="foot dark"><div class="wrap"><span>Connor Weinhouse, Duke ECE ’30</span><span>Rev G, December 2026</span><a href="#intro">Back to top</a></div></footer>
+<footer class="foot dark"><div class="wrap"><span>Connor Weinhouse, Duke ECE ’30</span><span>Rev H, December 2026</span><a href="#intro">Back to top</a></div></footer>
 <script src="js/projects.js"></script>
 <script src="js/site.js"></script>
 </body>

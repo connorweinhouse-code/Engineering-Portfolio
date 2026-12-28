@@ -2,7 +2,7 @@
 
 My engineering portfolio: a static site in plain HTML, CSS and JavaScript, with no framework and no build step.
 
-![The current design: projects drawn as light trails](docs/rev-g.jpg)
+![The current design: projects drawn as light trails](docs/rev-h.jpg)
 
 ## The idea
 
@@ -10,7 +10,12 @@ I take long-exposure photographs where traffic draws the lines. The site does th
 
 - **Length** is how long the project ran.
 - **Color** is its status: warm white like headlights for ongoing, red like taillights for finished.
+- **Dots** mark dated milestones, such as a preprint or a conference talk.
 - **The slider** sets how long the shutter stays open, from late 2022 to now.
+- **The field buttons** light up one kind of work and dim the rest.
+- **The crosshair** follows the pointer and shows which projects were running that month.
+
+Pointing at a trail previews the project underneath. Selecting it opens the write-up.
 
 The same dates draw the line above every project, so the picture at the top and the list below always agree.
 
@@ -19,7 +24,7 @@ The same dates draw the line above every project, so the picture at the top and 
 ```
 index.html          all page content and case files
 css/site.css        design tokens first, then styles in page order
-js/projects.js      project dates, fields and one-line facts
+js/projects.js      project dates, fields, milestones and previews
 js/site.js          trails, filters, links into case files, theme, fire demo
 fonts/              Bricolage Grotesque and Instrument Sans (SIL Open Font License)
 img/  media/        photos, renders, figures and video
@@ -40,6 +45,7 @@ docs/               screenshots used in this README
 
 - **Dark at the top, light for reading.** The header, photos and contact section use a blue-hour palette. Case files sit on a light background because they are long.
 - **Technical detail where it explains something.** The order-flow diagram, the test data and the fire demo are there to show how a project works.
+- **One symbol per field.** The same seven marks appear on the chart, the field list, the filters and every project.
 - **Fonts are stored in the repo,** so the page makes no requests to other sites.
 
 ## Add a project
@@ -64,6 +70,7 @@ The commit history keeps the earlier design, which was styled as a set of engine
 | Rev D | September 2026 | Technical-drawing design |
 | Rev F | December 2026 | Restaurant ordering system and software field added |
 | Rev G | December 2026 | Long-exposure redesign |
+| Rev H | December 2026 | Detailed start page: labeled trail chart, project previews, side panel, field guide |
 
 ![Rev F, the technical-drawing design](docs/rev-f.jpg)
 
