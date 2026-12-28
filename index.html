@@ -4,850 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Connor Weinhouse</title>
-<meta name="description" content="Connor Weinhouse — Duke Electrical and Computer Engineering student, engineer, researcher, and builder working across medical devices, mechanical systems, robotics, computational modeling, and software.">
-<meta property="og:title" content="Connor Weinhouse — Engineering Portfolio">
+<meta name="description" content="Connor Weinhouse, Electrical and Computer Engineering student at Duke, working across medical devices, mechanical systems, robotics, computational modeling, and software.">
+<meta property="og:title" content="Connor Weinhouse, engineering portfolio">
 <meta property="og:description" content="Electrical and Computer Engineering student at Duke building across medical devices, mechanical systems, robotics, computational modeling, and software.">
-<meta property="og:image" content="img/headshot-hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 26 26%22%3E%3Crect x=%224%22 y=%224%22 width=%2218%22 height=%2218%22 fill=%22none%22 stroke=%22%2313203A%22 stroke-width=%222%22/%3E%3Cpath d=%22M13 0v26M0 13h26%22 stroke=%22%231C5FD4%22 stroke-width=%222%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<style>
-/* =========================================================
-   TOKENS — original palette (light + dark), unchanged
-   ========================================================= */
-:root{
-  --paper:#F1F3F2; --paper-2:#E6EAE9; --card:#FAFBFA;
-  --ink:#13203A; --ink-2:#48546A; --ink-3:#5A6475;
-  --rule:#CBD2D4; --grid:rgba(28,95,212,.055);
-  --accent:#1C5FD4; --accent-ink:#FFFFFF; --accent-soft:rgba(28,95,212,.1);
-  --stage:#B4B5B6; --stage-ink:#2A2F38;
-  --ok:#1D7A4E;
-  --display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --maxw:1120px;
-  --rail:232px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --space:clamp(56px,8vw,112px);
-  --gut:clamp(16px,4vw,48px);
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#0D1420; --paper-2:#141D2C; --card:#111A28;
-  --ink:#E7EBF2; --ink-2:#AAB4C5; --ink-3:#8590A3;
-  --rule:#26324A; --grid:rgba(111,160,255,.06);
-  --accent:#6FA0FF; --accent-ink:#0B1220; --accent-soft:rgba(111,160,255,.14);
-  --ok:#5CC896;
-}
-
-/* =========================================================
-   BASE
-   ========================================================= */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background-color:var(--paper);color:var(--ink);
-  font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px;
-}
-a{color:inherit}
-img,video{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:60}
-.skip:focus{left:16px}
-.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
-.num{font-variant-numeric:tabular-nums}
-.mono{font-family:var(--mono)}
-.sym{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.4}
-
-/* ---------- type roles ---------- */
-h1,h2,h3,h4{font-family:var(--display);color:var(--ink);text-wrap:balance;margin:0}
-.d-xl{font-size:clamp(2.6rem,7.4vw,6rem);line-height:.9;font-weight:800;font-variation-settings:"wdth" 125;letter-spacing:-.025em}
-.d-lg{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.02;font-weight:760;font-variation-settings:"wdth" 108;letter-spacing:-.015em}
-.d-md{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.1;font-weight:720;font-variation-settings:"wdth" 104}
-.d-sm{font-size:1.12rem;line-height:1.25;font-weight:680;font-variation-settings:"wdth" 100}
-.label{font:500 .7rem/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
-.lede{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--ink-2);max-width:62ch}
-p{margin:0;max-width:66ch}
-.prose{display:grid;gap:1em}
-.prose p,.prose li{color:var(--ink-2)}
-.prose strong{color:var(--ink);font-weight:600}
-.prose ul{margin:0;padding-left:1.1em;display:grid;gap:.4em}
-
-/* =========================================================
-   RAIL NAVIGATION (drawing index)
-   ========================================================= */
-.rail{position:fixed;z-index:30;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;gap:22px;
-  padding:calc(22px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));
-  background:var(--paper);border-right:1px solid var(--rule)}
-.mark{display:flex;gap:10px;align-items:flex-start;text-decoration:none}
-.mark svg{width:26px;height:26px;flex:none;margin-top:2px}
-.mark b{display:block;font:800 1.05rem/1.02 var(--display);font-variation-settings:"wdth" 118;letter-spacing:-.01em}
-.mark small{display:block;margin-top:6px;font:500 .64rem/1.3 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
-.sheets{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-.sheets > li > a{display:grid;grid-template-columns:28px 1fr 10px;align-items:center;gap:6px;padding:8px 6px;text-decoration:none;font:500 .82rem/1.2 var(--mono);color:var(--ink-2);border-left:2px solid transparent;transition:color .2s,background .2s,border-color .2s}
-.sheets > li > a span{color:var(--ink-3);font-size:.7rem}
-.sheets > li > a::after{content:"";width:6px;height:6px;border:1px solid var(--rule);transition:background .2s,border-color .2s}
-.sheets > li > a:hover{color:var(--ink);background:var(--accent-soft)}
-.sheets > li > a[aria-current]{color:var(--ink);border-left-color:var(--accent);background:var(--accent-soft)}
-.sheets > li > a[aria-current]::after{background:var(--accent);border-color:var(--accent)}
-.sub{list-style:none;margin:2px 0 6px 36px;padding:0 0 0 10px;border-left:1px dashed var(--rule);display:grid;gap:0}
-.sub a{display:block;padding:4px 0;font:400 .74rem/1.3 var(--mono);color:var(--ink-3);text-decoration:none;transition:color .2s,transform .2s var(--ease)}
-.sub a:hover{color:var(--ink);transform:translateX(2px)}
-.sub a[aria-current]{color:var(--accent)}
-.rail-foot{margin-top:auto;display:grid;gap:12px}
-.scale{position:relative;height:120px;width:18px;border-left:1px solid var(--ink-3);
-  background:repeating-linear-gradient(to bottom,var(--ink-3) 0 1px,transparent 1px 12px) left/6px 100% no-repeat,
-             repeating-linear-gradient(to bottom,var(--ink-3) 0 1px,transparent 1px 60px) left/12px 100% no-repeat}
-.scale i{position:absolute;left:-1px;top:calc(var(--sp,0) * (100% - 8px));width:0;height:0;border-left:8px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transform:translateX(0);transition:top .15s linear}
-.scale-wrap{display:flex;gap:12px;align-items:flex-end}
-.scale-wrap p{font:500 .62rem/1.6 var(--mono);color:var(--ink-3);letter-spacing:.06em}
-.scale-wrap p b{color:var(--ink);font-weight:600}
-.rail-link{font:500 .75rem/1 var(--mono);text-decoration:none;color:var(--ink-2)}
-.rail-link:hover{color:var(--accent)}
-.menu-btn{display:none;align-items:center;gap:8px;font:500 .78rem/1 var(--mono);padding:8px 10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
-.menu-btn i{width:14px;height:10px;position:relative;display:block}
-.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
-.menu-btn i::before{top:1px}.menu-btn i::after{top:7px}
-.menu-btn[aria-expanded="true"] i::before{top:4px;transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] i::after{top:4px;transform:rotate(-45deg)}
-main,footer.site-foot{margin-left:var(--rail)}
-
-@media (max-width:1099px){
-  .rail{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
-    padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) 10px;border-right:0;border-bottom:1px solid var(--rule);
-    background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .mark b{display:inline}
-  .mark b br{display:none}
-  .mark small{display:none}
-  .mark svg{width:22px;height:22px;margin-top:0}
-  .sheets{display:flex;flex-wrap:wrap;gap:2px}
-  .sheets > li > a{grid-template-columns:auto auto;padding:7px 9px;border-left:0;border-bottom:2px solid transparent}
-  .sheets > li > a::after{display:none}
-  .sheets > li > a[aria-current]{border-bottom-color:var(--accent)}
-  .sub,.rail-foot{display:none}
-  main,footer.site-foot{margin-left:0}
-}
-
-/* =========================================================
-   PAGE SHELL, SECTIONS, DIMENSION-LINE DIVIDERS
-   ========================================================= */
-.page{padding-block:clamp(32px,5vw,64px) 24px;animation:pageIn .5s var(--ease) both}
-.page[hidden]{display:none}
-.page.leaving{opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.section{padding-block:var(--space) 0}
-.dim{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-bottom:clamp(22px,3vw,34px);font:500 .7rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
-.dim b{color:var(--accent);font-weight:600}
-.dim .line{position:relative;height:9px}
-.dim .line::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--ink-3);opacity:.7}
-.dim .line::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-left:1px solid var(--ink-3);border-right:1px solid var(--ink-3);opacity:.7}
-.sec-head{display:grid;gap:12px;margin-bottom:28px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-
-/* =========================================================
-   BUTTONS, TAGS, TODO
-   ========================================================= */
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;font:500 .82rem/1 var(--mono);letter-spacing:.03em;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
-.tags li{font:500 .68rem/1 var(--mono);letter-spacing:.03em;padding:5px 7px;border:1px solid var(--rule);color:var(--ink-2);background:var(--card)}
-.todo{display:inline-flex;align-items:center;gap:6px;font:500 .72rem/1.35 var(--mono);color:var(--accent);border:1px dashed var(--accent);background:var(--accent-soft);padding:4px 8px}
-.todo::before{content:"TO ADD";font-weight:600;letter-spacing:.08em}
-
-/* =========================================================
-   IMAGE FRAMES — crop marks + viewport
-   ========================================================= */
-.frame{position:relative;border:1px solid var(--rule);background:var(--card)}
-.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border:0 solid var(--accent);pointer-events:none;z-index:2}
-.frame::before{left:-5px;top:-5px;border-left-width:1.5px;border-top-width:1.5px}
-.frame::after{right:-5px;bottom:-5px;border-right-width:1.5px;border-bottom-width:1.5px}
-.frame img{width:100%;height:100%}
-.viewport{position:relative;background:var(--stage);border:1px solid var(--rule);overflow:hidden}
-.viewport img{width:100%;height:auto}
-.viewport.crop img{aspect-ratio:16/9;object-fit:cover;object-position:50% 28%}
-.vp-bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font:500 .64rem/1 var(--mono);letter-spacing:.08em;color:var(--stage-ink);text-transform:uppercase;pointer-events:none}
-figure{margin:0;display:grid;gap:8px}
-figcaption{font:400 .76rem/1.45 var(--mono);color:var(--ink-3);max-width:70ch}
-
-/* =========================================================
-   HOME — HERO with CAD callouts
-   ========================================================= */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px) clamp(28px,5vw,64px);align-items:start}
-.hero-name{grid-column:1/-1;display:grid;gap:14px}
-.hero-name .kicker{display:flex;flex-wrap:wrap;gap:6px 18px}
-.hero-name .kicker b{color:var(--accent);font-weight:600}
-.hero h1{font-size:clamp(2.7rem,8.6vw,7.4rem);line-height:.88;font-weight:800;font-variation-settings:"wdth" 122;letter-spacing:-.03em}
-.hero h1 span{display:inline}
-.hero h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-@supports not (-webkit-text-stroke:1px black){.hero h1 .ol{color:var(--ink)}}
-.hero-copy{display:grid;gap:clamp(16px,2vw,22px);align-content:start}
-.statement{font:500 clamp(1.1rem,1.7vw,1.35rem)/1.45 var(--body);color:var(--ink);max-width:40ch}
-.statement em{font-style:normal;color:var(--accent)}
-.hero-copy .lede{font-size:1rem}
-.rig{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);align-items:stretch;margin-top:6px}
-.rig .frame{display:block;align-self:start;aspect-ratio:auto;height:auto}
-.rig .frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
-.callouts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-evenly}
-.callouts li{display:flex;align-items:center;min-width:0}
-.callouts .tag{background:var(--paper);border:1px solid var(--ink);padding:5px 8px;font:600 .72rem/1.3 var(--mono);color:var(--ink);white-space:nowrap}
-.callouts .tag small{display:block;font:500 .56rem/1.2 var(--mono);color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
-.callouts .leader{flex:1;min-width:14px;height:1px;background:var(--ink);position:relative;margin-right:-4px;z-index:3}
-.callouts .leader::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .rig{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;max-width:560px}
-  .rig .frame{order:-1}
-  .callouts{justify-content:center;gap:8px}
-  .callouts li{flex-direction:row-reverse;justify-content:flex-end}
-  .callouts .leader{flex:none;width:18px;margin:0 0 0 -4px}
-  .callouts .leader::after{left:-3px;right:auto}
-}
-@media (max-width:440px){.rig{grid-template-columns:minmax(0,170px) minmax(0,1fr)}.callouts .tag{font-size:.66rem;white-space:normal}}
-.fields{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
-.fields li{display:inline-flex;align-items:center;gap:7px;font:500 .78rem/1 var(--mono);color:var(--ink)}
-.fields .sym{color:var(--accent);width:15px;height:15px}
-
-/* =========================================================
-   FIELD LEGEND
-   ========================================================= */
-.legend{border-top:1.5px solid var(--ink)}
-.lg-row{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule);transition:background .25s}
-.lg-row:hover{background:var(--accent-soft)}
-.lg-row .sym{width:26px;height:26px;color:var(--accent);stroke-width:1.3;margin-left:6px}
-.lg-row h3{font-size:1.15rem;font-weight:700;font-variation-settings:"wdth" 108}
-.lg-row p{color:var(--ink-2);font-size:.93rem}
-.lg-row ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.lg-row ul a{font:500 .8rem/1.4 var(--mono);color:var(--ink);text-decoration:none;display:inline-flex;gap:8px}
-.lg-row ul a span{color:var(--ink-3)}
-.lg-row ul a:hover{color:var(--accent)}
-@media (max-width:820px){.lg-row{grid-template-columns:40px minmax(0,1fr)}.lg-row > p,.lg-row > ul{grid-column:2}}
-
-/* =========================================================
-   PROJECT REGISTER + VIEWER
-   ========================================================= */
-.reg-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media (max-width:980px){.reg-wrap{grid-template-columns:1fr}.viewer{display:none}}
-.reg-head,.rec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
-.reg-head{padding:0 12px 8px;border-bottom:1.5px solid var(--ink);font:500 .64rem/1 var(--mono);letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
-.register{list-style:none;margin:0;padding:0}
-.rec{position:relative;padding:16px 12px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;transition:background .25s,padding-left .3s var(--ease)}
-.rec::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s var(--ease)}
-.rec:hover,.rec:focus-visible,.rec.on{background:var(--accent-soft);padding-left:18px}
-.rec:hover::before,.rec:focus-visible::before,.rec.on::before{transform:scaleY(1)}
-.rec .no{font:600 .8rem/1 var(--mono);color:var(--ink-3)}
-.rec.on .no{color:var(--accent)}
-.rec .t{display:grid;gap:5px;min-width:0}
-.rec .t b{font:700 1.06rem/1.2 var(--display);font-variation-settings:"wdth" 104;color:var(--ink)}
-.rec .t .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 .72rem/1.4 var(--mono);color:var(--ink-2)}
-.rec .t .meta .r b{font:600 .72rem/1.4 var(--mono);color:var(--accent)}
-.rec .syms{display:flex;gap:6px;color:var(--ink-2)}
-.rec .syms .sym{width:15px;height:15px}
-.rec .yr{font:500 .72rem/1 var(--mono);color:var(--ink-3);text-align:right;display:grid;gap:8px;justify-items:end}
-.rec .mthumb{display:none}
-.rec.major{padding-block:22px}
-.rec.major .t b{font-size:1.28rem}
-.rec.major .flag{display:inline-block;font:600 .6rem/1 var(--mono);letter-spacing:.1em;color:var(--accent-ink);background:var(--accent);padding:3px 5px;margin-left:8px;vertical-align:3px}
-@media (max-width:980px){
-  .rec{grid-template-columns:minmax(0,1fr) 84px;gap:12px}
-  .rec .no{display:none}
-  .rec .yr{display:none}
-  .rec .mthumb{display:block;width:84px;aspect-ratio:4/3;border:1px solid var(--rule);background:var(--stage);overflow:hidden}
-  .rec .mthumb img{width:100%;height:100%;object-fit:cover;object-position:var(--op-m,var(--op,50% 50%))}
-  .rec .mthumb.fit img{object-fit:contain;background:#fff}
-  .rec .mthumb .tile{position:static;height:100%;padding:6px}
-  .rec .mthumb .tile .big{font-size:1.2rem}
-  .rec .mthumb .tile .rows{display:none}
-  .reg-head{grid-template-columns:minmax(0,1fr) auto}
-  .reg-head span:first-child,.reg-head span:last-child{display:none}
-}
-.viewer{position:sticky;top:28px;display:grid;gap:0;border:1px solid var(--ink);background:var(--card)}
-.vw-screen{position:relative;aspect-ratio:4/3;background:var(--stage);overflow:hidden;cursor:crosshair}
-.vw-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:opacity .35s ease,transform .6s var(--ease);transform:translate(calc(var(--px,0) * -6px),calc(var(--py,0) * -6px)) scale(1.03)}
-.vw-screen img.fit{object-fit:contain;background:#fff;transform:none}
-.vw-screen.white{background:#fff}
-.vw-screen .tile{position:absolute;inset:0}
-.vw-screen .xh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}
-.vw-screen:hover .xh{opacity:1}
-.xh::before,.xh::after{content:"";position:absolute;background:var(--accent);opacity:.55}
-.xh::before{left:0;right:0;top:var(--my,50%);height:1px}
-.xh::after{top:0;bottom:0;left:var(--mx,50%);width:1px}
-.vw-bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:8px 10px;font:500 .62rem/1 var(--mono);letter-spacing:.08em;color:var(--stage-ink);text-transform:uppercase;z-index:2;pointer-events:none}
-.vw-screen.white .vw-bar,.vw-screen.tiled .vw-bar{color:var(--ink-3)}
-.vw-info{padding:16px 18px;display:grid;gap:10px;border-top:1px solid var(--ink)}
-.vw-info h3{font-size:1.2rem;font-variation-settings:"wdth" 106}
-.vw-info p{color:var(--ink-2);font-size:.92rem}
-.vw-spec{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--rule)}
-.vw-spec dt,.vw-spec dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);font-size:.84rem}
-.vw-spec dt{font:500 .64rem/1.8 var(--mono);letter-spacing:.09em;color:var(--ink-3);text-transform:uppercase;padding-right:16px}
-.vw-spec dd{color:var(--ink)}
-.vw-go{font:500 .78rem/1 var(--mono);color:var(--accent);text-decoration:none}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.filters button{display:inline-flex;align-items:center;gap:7px;font:500 .76rem/1 var(--mono);padding:8px 11px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.filters button .sym{width:13px;height:13px}
-.filters button:hover{border-color:var(--ink);color:var(--ink)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.filters button em{font-style:normal;color:var(--ink-3);font-size:.7rem}
-.filters button[aria-pressed="true"] em{color:var(--paper);opacity:.7}
-.tile{display:grid;align-content:space-between;padding:18px;background:var(--paper-2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
-.tile .big{font:780 clamp(2.4rem,5vw,3.6rem)/1 var(--display);font-variation-settings:"wdth" 115;color:var(--ink)}
-.tile .big small{font-size:.32em;font-weight:600;color:var(--ink-2);margin-left:6px}
-.tile .rows{display:grid;gap:6px;font:500 .72rem/1.3 var(--mono);color:var(--ink-2)}
-.tile .rows span{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:6px}
-.tile .rows b{color:var(--accent);font-weight:600}
-
-/* =========================================================
-   CASE FILE (CRAM on home) + PROGRESSION STRIP
-   ========================================================= */
-.casefile{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media (max-width:900px){.casefile{grid-template-columns:1fr}}
-.cf-copy{display:grid;gap:16px;position:sticky;top:28px}
-@media (max-width:900px){.cf-copy{position:static}}
-.cf-copy .stamp{justify-self:start;font:600 .66rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:6px 8px}
-.progress{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:st}
-.progress li{position:relative;display:grid;gap:8px;align-content:start;padding:18px 12px 0 0}
-.progress li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
-.progress li::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent)}
-.progress li:last-child::after{background:var(--accent)}
-.progress .st{font:600 .64rem/1 var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
-.progress .pic{aspect-ratio:4/3;border:1px solid var(--rule);background:var(--stage);overflow:hidden}
-.progress .pic img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform .6s var(--ease)}
-.progress .pic.fit{background:#fff}
-.progress .pic.fit img{object-fit:contain}
-.progress .pic.cad img{object-fit:contain}
-.progress li:hover .pic img{transform:scale(1.04)}
-.progress .pic.note{background:var(--card);display:grid;place-items:center;padding:10px;font:500 .72rem/1.4 var(--mono);color:var(--ink-2);text-align:center}
-.progress .pic.note b{display:block;font:780 1.6rem/1 var(--display);color:var(--ink);font-variation-settings:"wdth" 112;margin-bottom:4px}
-.progress p{font-size:.84rem;color:var(--ink-2);line-height:1.45}
-@media (max-width:700px){
-  .progress{grid-template-columns:1fr;gap:0;border-left:1px solid var(--ink);margin-left:4px}
-  .progress li{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"pic st" "pic p";column-gap:14px;padding:0 0 18px 18px}
-  .progress li::before{display:none}
-  .progress li::after{left:-5px;top:2px}
-  .progress .st{grid-area:st}.progress .pic{grid-area:pic}.progress p{grid-area:p}
-}
-
-/* ---------- instrument readouts ---------- */
-.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1.5px solid var(--ink)}
-.readout{display:grid;gap:8px;align-content:start;padding:16px 16px 18px 0;margin-right:16px;border-right:1px dashed var(--rule)}
-.readout:last-child{border-right:0;margin-right:0}
-.rd-val{display:flex;align-items:baseline;gap:5px;font:500 clamp(1.9rem,3.2vw,2.6rem)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.rd-val i{font:500 .8rem/1 var(--mono);font-style:normal;color:var(--ink-3);letter-spacing:.02em}
-.readout p{font-size:.84rem;color:var(--ink-2);line-height:1.45}
-.rd-scale{position:relative;height:18px;margin-top:2px}
-.rd-scale::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-bottom:1px solid var(--ink-3);background:repeating-linear-gradient(90deg,var(--ink-3) 0 1px,transparent 1px 10%) bottom/100% 6px no-repeat}
-.rd-scale .mk{position:absolute;top:-4px;left:var(--p);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--accent);transform:translateX(-5px)}
-.rd-scale .mk.alt{border-top-color:var(--ink-3)}
-.rd-scale .ends{position:absolute;left:0;right:0;top:9px;display:flex;justify-content:space-between;font:500 .6rem/1 var(--mono);color:var(--ink-3)}
-.rd-cells{display:flex;gap:3px;height:12px;margin-top:4px}
-.rd-cells span{flex:1;background:var(--ok);opacity:.85}
-@media (max-width:900px){.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:nth-child(2n){border-right:0;margin-right:0}.readout{border-bottom:1px dashed var(--rule)}}
-@media (max-width:440px){.readouts{grid-template-columns:1fr}.readout{border-right:0;margin-right:0}}
-
-/* =========================================================
-   PROCESS TRACE
-   ========================================================= */
-.trace{position:relative}
-.trace svg.line{display:block;width:100%;height:90px;overflow:visible}
-.trace svg.line path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease)}
-.trace svg.line .base{stroke:var(--rule);stroke-width:1;stroke-dasharray:none}
-.trace.pre svg.line path:not(.base){stroke-dashoffset:var(--len,2000)}
-.trace svg.line circle{fill:var(--paper);stroke:var(--accent);stroke-width:1.6}
-.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.stages li{display:grid;gap:8px;align-content:start}
-.stages .n{font:600 .66rem/1 var(--mono);letter-spacing:.1em;color:var(--accent)}
-.stages h3{font-size:1.1rem;font-variation-settings:"wdth" 108}
-.stages p{font-size:.86rem;color:var(--ink-2);line-height:1.5}
-.stages a{font:500 .72rem/1.4 var(--mono);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
-.stages a:hover{color:var(--accent);border-color:var(--accent)}
-@media (max-width:860px){
-  .trace svg.line{display:none}
-  .stages{grid-template-columns:1fr;gap:0;border-left:1px solid var(--accent);margin-left:5px}
-  .stages li{position:relative;padding:0 0 22px 22px}
-  .stages li::before{content:"";position:absolute;left:-6px;top:0;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent)}
-}
-
-/* =========================================================
-   FIELD NOTES (personal) + TITLE BLOCK CONTACT
-   ========================================================= */
-.notes{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media (max-width:860px){.notes{grid-template-columns:1fr}}
-.notes .ruled{display:grid;gap:14px;padding:18px 0 0;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);}
-.notes .ruled p{color:var(--ink-2);line-height:32px;margin-top:-6px}
-.margin-note{font:500 .7rem/1.5 var(--mono);color:var(--accent);border-left:1.5px solid var(--accent);padding-left:10px}
-.shots{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:10px}
-.shots figure:first-child{grid-row:span 2}
-.shots img{width:100%;height:100%;object-fit:cover;border:1px solid var(--rule)}
-.shots figure:first-child img{object-position:50% 60%}
-.shots figcaption{font-size:.68rem}
-.interests{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font:500 .74rem/1.6 var(--mono);color:var(--ink)}
-.interests li::before{content:"+ ";color:var(--accent)}
-.tblock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--card)}
-.tblock > div{padding:12px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:5px;align-content:start;min-width:0}
-.tblock span{font:500 .6rem/1 var(--mono);letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
-.tblock b{font:600 .88rem/1.35 var(--mono);color:var(--ink);overflow-wrap:anywhere}
-.tblock a{color:var(--ink);text-decoration:none}
-.tblock a:hover{color:var(--accent)}
-.tblock .big{grid-column:span 4;grid-row:span 2;padding:20px 18px;border-bottom:0;align-content:space-between;gap:18px}
-.tblock .big h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
-.tblock .c2{grid-column:span 2}
-.tblock > div:nth-child(2),.tblock > div:nth-child(3),.tblock > div:nth-child(6){border-right:0}
-.tblock .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:0;border-right:0;border-top:1.5px solid var(--ink)}
-@media (max-width:760px){.tblock{grid-template-columns:1fr 1fr}.tblock .big{grid-column:1/-1;grid-row:auto;border-bottom:1px solid var(--rule);border-right:0}.tblock .c2{grid-column:span 1}.tblock > div:nth-child(odd):not(.big):not(.foot){border-right:1px solid var(--rule)}.tblock > div:nth-child(even){border-right:0}}
-@media (max-width:760px){.tblock > div:nth-child(6){grid-column:1/-1}}
-@media (max-width:420px){.tblock{grid-template-columns:1fr}.tblock .c2{grid-column:1/-1;border-right:0 !important}}
-.copy{font:500 .68rem/1 var(--mono);padding:6px 8px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer;justify-self:start}
-.copy:hover{border-color:var(--ink);color:var(--ink)}
-
-/* =========================================================
-   CASE STUDY PAGES (shared)
-   ========================================================= */
-.crumb{font:500 .78rem/1 var(--mono);text-decoration:none;color:var(--ink-3);display:inline-flex;gap:6px;margin-bottom:22px;transition:color .2s,transform .2s var(--ease)}
-.crumb:hover{color:var(--accent);transform:translateX(-2px)}
-.case-head{display:grid;gap:18px;margin-bottom:28px}
-.titleblock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);background:var(--card)}
-.titleblock div{padding:8px 10px;border-right:1px solid var(--rule);display:grid;gap:3px;min-width:0}
-.titleblock div:last-child{border-right:0}
-.titleblock span{font:500 .6rem/1 var(--mono);letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
-.titleblock b{font:600 .8rem/1.2 var(--mono);color:var(--ink);overflow-wrap:anywhere}
-@media (max-width:560px){.titleblock{grid-template-columns:repeat(2,minmax(0,1fr))}.titleblock div:nth-child(2){border-right:0}.titleblock div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
-.case-body{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:12px}
-.toc{position:sticky;top:28px;align-self:start;display:grid;gap:0;border-left:1px solid var(--rule)}
-.toc::before{content:"LAYERS";font:600 .6rem/1 var(--mono);letter-spacing:.14em;color:var(--ink-3);padding:0 0 10px 12px}
-.toc a{font:500 .74rem/1.3 var(--mono);text-decoration:none;color:var(--ink-3);padding:6px 0 6px 12px;margin-left:-1px;border-left:1.5px solid transparent;transition:color .2s,border-color .2s}
-.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
-@media (max-width:1240px){.case-body{grid-template-columns:1fr}.toc{display:none}}
-.cs{display:grid;gap:18px;padding-block:34px;border-top:1px solid var(--rule);position:relative}
-.cs:first-child{border-top:0;padding-top:0}
-.cs > .label{color:var(--accent)}
-.cs > .label::before{content:"§ ";color:var(--ink-3)}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gallery .wide{grid-column:1/-1}
-.gallery .stage{background:var(--stage);border:1px solid var(--rule)}
-.gallery .stage img{width:100%;height:auto}
-.gallery .paperfig,.paperfig{background:#fff;border:1px solid var(--rule);padding:10px}
-@media (max-width:620px){.gallery{grid-template-columns:1fr}}
-.vids{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:start}
-.vids video{width:100%;height:auto;background:#000;border:1px solid var(--rule)}
-@media (max-width:620px){.vids{grid-template-columns:1fr}}
-.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-thead th{font:500 .68rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:1.5px solid var(--ink)}
-tbody tr:last-child td{border-bottom:0}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:var(--accent-soft)}
-.pass{color:var(--ok);font:600 .74rem/1 var(--mono);letter-spacing:.05em}
-.callout{border-left:2px solid var(--accent);background:var(--card);padding:16px 18px;display:grid;gap:8px}
-.callout p{color:var(--ink-2)}
-.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media (max-width:620px){.twocol{grid-template-columns:1fr}}
-.spec{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--rule);background:var(--card);margin:0}
-.spec dt,.spec dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--rule)}
-.spec dt{font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-right:1px solid var(--rule)}
-.spec dd{color:var(--ink-2);font-size:.92rem}
-.spec dt:last-of-type,.spec dd:last-of-type{border-bottom:0}
-.people{font-size:.9rem;color:var(--ink-2)}
-/* metrics on case pages → readout style */
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
-.metric{display:grid;gap:6px;align-content:start;padding:16px 16px 18px 0;margin-right:16px;border-right:1px dashed var(--rule)}
-.metric:nth-child(3n){border-right:0;margin-right:0}
-.metric .v{font:500 clamp(1.7rem,3vw,2.3rem)/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.metric .v small{font-size:.38em;letter-spacing:.02em;color:var(--ink-3);margin-left:4px}
-.metric p{font-size:.86rem;color:var(--ink-2);line-height:1.45}
-@media (max-width:620px){.metrics{grid-template-columns:1fr}.metric{border-right:0;margin-right:0;border-bottom:1px dashed var(--rule)}}
-.robot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
-.robot-grid img{width:100%;height:auto;border:1px solid var(--rule)}
-@media (max-width:620px){.robot-grid{grid-template-columns:1fr}}
-
-/* ---------- about ---------- */
-.about-top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media (max-width:760px){.about-top{grid-template-columns:1fr}.about-top figure{max-width:300px}}
-.portrait{aspect-ratio:4/5;max-width:100%;height:auto;display:block}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
-.skills > div{display:grid;gap:12px;align-content:start;border-top:1.5px solid var(--ink);padding-top:14px}
-.approach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
-.approach > div{padding:18px 16px;display:grid;gap:8px;align-content:start;border-right:1px dashed var(--rule)}
-.approach > div:first-child{padding-left:0}
-.approach > div:last-child{border-right:0}
-.approach .step{font:600 .68rem/1 var(--mono);color:var(--accent);letter-spacing:.08em}
-.approach p{font-size:.9rem;color:var(--ink-2)}
-@media (max-width:820px){.approach{grid-template-columns:repeat(2,minmax(0,1fr))}.approach>div{padding-left:16px!important;border-bottom:1px dashed var(--rule)}.approach>div:nth-child(2n){border-right:0}}
-@media (max-width:460px){.approach{grid-template-columns:1fr}.approach>div{border-right:0;padding-left:0!important}}
-.beyond{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:end;margin-bottom:24px}
-.beyond .travel img{width:100%;height:auto;border:1px solid var(--rule)}
-@media (max-width:560px){.beyond{grid-template-columns:1fr}.beyond .travel{max-width:220px}}
-.bom{border:1.5px solid var(--ink);background:var(--card)}
-.bom-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-bottom:1.5px solid var(--ink)}
-.bom-head b{font:700 1rem/1.2 var(--display);font-variation-settings:"wdth" 115}
-.bom table{min-width:560px;font-size:.92rem}
-.bom td{text-align:left;vertical-align:top;color:var(--ink-2)}
-.bom td:first-child{font:500 .78rem/1.5 var(--mono);color:var(--ink-3);width:64px}
-.bom td:nth-child(2){color:var(--ink);font-weight:600;white-space:nowrap}
-.bom td:last-child{font:500 .78rem/1.5 var(--mono);color:var(--ink-3);text-align:right;white-space:nowrap}
-.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.photos figure img{width:100%;height:auto;border:1px solid var(--rule)}
-.photos .ph-wide{grid-column:1/-1}
-@media (max-width:560px){.photos{grid-template-columns:1fr}}
-
-/* ---------- experience ---------- */
-.timeline{border-top:1.5px solid var(--ink);position:relative}
-.entry{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(14px,3vw,40px);padding-block:24px;border-bottom:1px solid var(--rule);position:relative;transition:background .25s}
-.entry:hover{background:var(--accent-soft)}
-.entry .when{display:grid;gap:6px;align-content:start;padding-left:10px}
-.entry .what{display:grid;gap:10px}
-.entry .org{font:500 .82rem/1.3 var(--mono);color:var(--ink-3)}
-@media (max-width:640px){.entry{grid-template-columns:1fr}}
-
-/* ---------- resume ---------- */
-.resume{background:var(--card);border:1px solid var(--rule);padding:clamp(20px,4vw,44px);display:grid;gap:26px}
-.resume h3{font-size:.78rem;font-family:var(--mono);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--rule);padding-bottom:6px}
-.r-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
-.r-item b{font-weight:600}
-.r-item .r-when{font:500 .78rem/1.6 var(--mono);color:var(--ink-3);text-align:right}
-.r-item ul{grid-column:1/-1;margin:4px 0 0;padding-left:1.1em;color:var(--ink-2);font-size:.93rem;display:grid;gap:3px}
-.r-sec{display:grid;gap:14px}
-
-/* ---------- contact page ---------- */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
-.channels{display:grid;border-top:1.5px solid var(--ink)}
-.channel{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
-.channel .v{font:500 .95rem/1.3 var(--mono);overflow-wrap:anywhere;text-decoration:none}
-.channel a.v:hover{color:var(--accent)}
-@media (max-width:480px){.channel{grid-template-columns:1fr auto}.channel .label{grid-column:1/-1}}
-.reasons{list-style:none;margin:0;padding:0}
-.reasons li{padding:10px 0;border-bottom:1px solid var(--rule);display:flex;gap:12px;color:var(--ink-2)}
-.reasons li::before{content:"+";font:600 1rem/1.5 var(--mono);color:var(--accent)}
-
-/* ---------- footer ---------- */
-.site-foot{border-top:1px solid var(--rule);margin-top:var(--space)}
-.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px 30px;font:500 .72rem/1.5 var(--mono);color:var(--ink-3);letter-spacing:.04em}
-.site-foot a{color:var(--ink-2)}
-
-@media (max-width:980px){.viewer{display:none!important}}
-.shots figure{min-width:0}
-.shots figure:not(:first-child) img{aspect-ratio:4/3}
-.shots figure:first-child img{aspect-ratio:3/4}
-@media (max-width:560px){.shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1;grid-row:auto}.shots figure:first-child img{aspect-ratio:3/2}}
-/* =========================================================
-   REVEAL + REDUCED MOTION
-   ========================================================= */
-.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.pre{opacity:.35;transform:translateY(20px)}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv.pre{opacity:1!important;transform:none!important}
-  .trace.pre svg.line path{stroke-dashoffset:0!important}
-  .vw-screen img{transform:none!important}
-}
-
-/* =========================================================
-   SINGLE-PAGE LAYOUT
-   ========================================================= */
-:root{--smt:24px;--bar:0px}
-.sec{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);padding-block:var(--space) 0;scroll-margin-top:var(--smt)}
-.sec,.cf-item,.cs,.entry{scroll-margin-top:var(--smt)}
-#intro{padding-top:clamp(32px,5vw,64px)}
-.sub-sec{padding-top:clamp(44px,6vw,72px)}
-[tabindex="-1"]:focus{outline:none}
-.where{display:none}
-@media (max-width:1099px){
-  :root{--smt:76px;--bar:62px}
-  .rail{position:fixed !important;left:0;right:0;top:0;background:var(--paper) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-  main{padding-top:var(--bar)}
-  .rail nav.open{box-shadow:0 18px 30px -20px rgba(0,0,0,.35)}
-  .menu-btn{display:inline-flex}
-  .where{display:block;flex:1;min-width:0;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rail{flex-wrap:wrap}
-  .rail nav{flex-basis:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
-  .rail nav.open{grid-template-rows:1fr}
-  .rail nav > .sheets{overflow:hidden;flex-direction:column;flex-wrap:nowrap;min-height:0}
-  .rail nav.open > .sheets{max-height:calc(100vh - 90px);overflow:auto;padding-bottom:8px}
-  .sheets > li > a{padding:12px 4px;border-bottom:1px solid var(--rule);grid-template-columns:34px 1fr}
-  .sheets > li > a[aria-current]{border-bottom-color:var(--rule);border-left:2px solid var(--accent);padding-left:8px}
-}
-@media (max-width:440px){.mark > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.where{font-size:.7rem}}
-
-/* ---------- case files ---------- */
-.cf-list{border-top:1.5px solid var(--ink)}
-.cf-item{padding-block:clamp(26px,3.5vw,40px);border-bottom:1px solid var(--rule);display:grid;gap:18px}
-.cf-item.featured{padding-bottom:clamp(30px,4vw,48px)}
-.cf-summary{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
-.cf-summary .case-head{margin:0;gap:12px}
-.cf-summary .lede{font-size:1rem}
-@media (max-width:700px){.cf-summary{grid-template-columns:1fr}.cf-thumb{max-width:360px}}
-.cf-thumb{position:relative;aspect-ratio:4/3;background:var(--stage);border:1px solid var(--rule);overflow:hidden;margin:0}
-.cf-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
-.cf-thumb.fit{background:#fff}.cf-thumb.fit img{object-fit:contain}
-.cf-thumb .tile{position:absolute;inset:0}
-.cf-toggle{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:10px 14px;font:500 .8rem/1 var(--mono);letter-spacing:.03em;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.cf-toggle:hover{background:var(--ink);color:var(--paper)}
-.cf-toggle i{position:relative;width:11px;height:11px}
-.cf-toggle i::before,.cf-toggle i::after{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
-.cf-toggle i::after{transform:rotate(90deg)}
-.cf-item.open .cf-toggle i::after{transform:rotate(0deg)}
-.cf-item.featured .cf-toggle{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.cf-item.featured .cf-toggle:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.cf-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.cf-item.open .cf-body{grid-template-rows:1fr}
-.cf-inner{min-height:0;overflow:hidden;overflow:clip}
-.cf-item.open .cf-inner{padding-top:8px}
-.cf-inner > .titleblock{margin-bottom:24px}
-.cf-inner .case-body{margin-top:24px}
-
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.register > li{display:block}
-
-.cf-summary .titleblock{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cf-summary .titleblock div:nth-child(2){border-right:0}
-.cf-summary .titleblock div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-@media (max-width:900px){.tblock{grid-template-columns:1fr 1fr}.tblock .big{grid-column:1/-1;grid-row:auto;border-bottom:1px solid var(--rule);border-right:0}.tblock .c2{grid-column:span 1}.tblock > div:nth-child(6){grid-column:1/-1}}
-
-/* ---------- theme toggle ---------- */
-.theme-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 10px;font:500 .74rem/1 var(--mono);letter-spacing:.03em;color:var(--ink-2);background:var(--card);border:1px solid var(--rule);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.theme-btn svg{width:14px;height:14px;transition:transform .45s var(--ease)}
-.theme-btn:hover{color:var(--ink);border-color:var(--ink)}
-:root[data-theme="dark"] .theme-btn svg{transform:rotate(180deg)}
-@media (max-width:1099px){.theme-btn{align-self:center;padding:8px 10px}}
-@media (max-width:560px){.theme-btn .tb-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease !important}
-
-/* ---------- hero proof points ---------- */
-.proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
-.proof li{min-width:0;border-right:1px dashed var(--rule)}
-.proof li:last-child{border-right:0}
-.proof a{display:grid;gap:4px;padding:10px 12px 11px 0;margin-left:12px;text-decoration:none;color:inherit;transition:color .2s}
-.proof li:first-child a{margin-left:0}
-.proof b{font:700 .95rem/1.15 var(--display);font-variation-settings:"wdth" 108;color:var(--ink)}
-.proof span{font:500 .66rem/1.35 var(--mono);letter-spacing:.03em;color:var(--ink-3)}
-.proof a:hover b{color:var(--accent)}
-.proof li:nth-child(2){border-right:0}.proof li:nth-child(-n+2){border-bottom:1px dashed var(--rule)}.proof li:nth-child(3) a{margin-left:0}
-.seeking{display:flex;align-items:center;gap:9px;font:500 .78rem/1.4 var(--mono);color:var(--ink)}
-.seeking::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);flex:none}
-
-/* ---------- in-progress Duke projects (deliberately low emphasis) ---------- */
-.duke-proj{margin-top:28px;display:grid;gap:12px;scroll-margin-top:var(--smt)}
-.duke-proj > ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
-.duke-proj > ul > li{display:grid;gap:8px;align-content:start;padding:14px 18px 16px 0;border-bottom:1px solid var(--rule)}
-.duke-proj > ul > li + li{padding-left:18px;border-left:1px dashed var(--rule)}
-.dp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.dp-head b{font:700 1rem/1.2 var(--display);font-variation-settings:"wdth" 104}
-.dp-syms{display:inline-flex;gap:5px;color:var(--ink-2)}
-.dp-syms .sym{width:14px;height:14px}
-.dp-course{font:500 .66rem/1 var(--mono);letter-spacing:.08em;color:var(--ink-3);border:1px solid var(--rule);padding:3px 5px}
-.duke-proj p{font-size:.88rem;color:var(--ink-2)}
-@media (max-width:700px){.duke-proj > ul{grid-template-columns:1fr}.duke-proj > ul > li + li{padding-left:0;border-left:0}}
-
-/* ---------- layout fixes: callouts never overlap the photo; rail always fits ---------- */
-.callouts{min-width:0;padding-right:4px}
-.callouts li{min-width:0}
-.callouts .tag{white-space:normal;min-width:0;max-width:calc(100% - 18px);overflow-wrap:break-word}
-.callouts .leader{min-width:18px}
-.rail{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.rail-foot{gap:14px;padding-top:6px}
-.progress-rd{display:grid;gap:7px}
-.pbar{height:2px;background:var(--rule);position:relative;overflow:hidden}
-.pbar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--sp,0));transition:transform .15s linear}
-.progress-rd p{display:flex;justify-content:space-between;font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.progress-rd b{color:var(--ink);font-weight:600}
-.rail-links{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 14px}
-.rail-link{font:500 .74rem/1.2 var(--mono)}
-@media (max-height:760px) and (min-width:1100px){.sub{display:none}.rail{gap:16px}.sheets > li > a{padding:6px}}
-@media (max-height:600px) and (min-width:1100px){.progress-rd{display:none}}
-</style>
+<meta property="og:image" content="https://connor-weinhouse.netlify.app/img/og.jpg">
+<meta property="og:url" content="https://connor-weinhouse.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17203C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317203C'/%3E%3Cpath d='M4 24C14 23 18 12 28 9' fill='none' stroke='%23FFDFA8' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M12 27C19 24 22 17 28 15' fill='none' stroke='%23F4604C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem("cw-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
 <body>
-
-<script>try{if(localStorage.getItem("cw-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="g-bio" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8v6.4M4.8 8h6.4"/></symbol>
-    <symbol id="g-mech" viewBox="0 0 16 16"><path d="M8 1.8l5.4 3.1v6.2L8 14.2 2.6 11.1V4.9z"/><circle cx="8" cy="8" r="2.2"/></symbol>
-    <symbol id="g-robo" viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="8.5"/><path d="M8 4.5V1.8"/><circle cx="8" cy="1.6" r=".6"/><circle cx="5.8" cy="8.6" r="1.1"/><circle cx="10.2" cy="8.6" r="1.1"/></symbol>
-    <symbol id="g-comp" viewBox="0 0 16 16"><g fill="currentColor" stroke="none"><circle cx="3" cy="3" r="1.1"/><circle cx="8" cy="3" r="1.1"/><circle cx="13" cy="3" r="1.1"/><circle cx="3" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/><circle cx="3" cy="13" r="1.1"/><circle cx="8" cy="13" r="1.1"/><circle cx="13" cy="13" r="1.1"/></g><rect x="6" y="6" width="4" height="4"/></symbol>
-    <symbol id="g-aero" viewBox="0 0 16 16"><path d="M8 1.6 14.2 13.4H1.8z"/><path d="M8 6.4v7"/></symbol>
-    <symbol id="g-soft" viewBox="0 0 16 16"><path d="M5.4 4.4 1.8 8l3.6 3.6M10.6 4.4 14.2 8l-3.6 3.6M9.3 2.8 6.7 13.2"/></symbol>
-    <symbol id="g-lead" viewBox="0 0 16 16"><circle cx="8" cy="3.4" r="1.8"/><circle cx="3.4" cy="12.2" r="1.8"/><circle cx="12.6" cy="12.2" r="1.8"/><path d="M7.1 5 4.4 10.5M8.9 5l2.7 5.5M5.3 12.2h5.4"/></symbol>
-  </defs>
-</svg>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="rail" id="rail">
-  <a class="mark" href="#intro" aria-label="Connor Weinhouse, back to top">
-    <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="4" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 0v26M0 13h26" stroke="var(--accent)" stroke-width="1.5"/></svg>
-    <span><b>Connor<br> Weinhouse</b><small>B.S.E. ECE · DUKE ’30</small></span>
-  </a>
-  <span class="where" id="where" aria-hidden="true">00 · Intro</span>
-  <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch to dark mode">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
-    <span class="tb-txt">Dark mode</span>
-  </button>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" id="menu-btn"><i aria-hidden="true"></i>Menu</button>
-  <nav aria-label="Sections" id="main-nav">
-    <ol class="sheets">
-      <li><a href="#intro"><span>00</span>Intro</a></li>
-      <li><a href="#fields"><span>01</span>Fields</a></li>
-      <li><a href="#work"><span>02</span>Work</a></li>
-      <li><a href="#case-files"><span>03</span>Case files</a>
-        <ol class="sub" aria-label="Case files">
-          <li><a href="#cram">CRAM device</a></li>
-          <li><a href="#wildfire">Wildfire model</a></li>
-          <li><a href="#applied">Applied Companies</a></li>
-          <li><a href="#sweeper">InvenTeam sweeper</a></li>
-          <li><a href="#robotics">Robotics</a></li>
-          <li><a href="#pos">Restaurant POS</a></li>
-        </ol>
-      </li>
-      <li><a href="#method"><span>04</span>Method</a></li>
-      <li><a href="#about"><span>05</span>About</a></li>
-      <li><a href="#experience"><span>06</span>Experience</a></li>
-      <li><a href="#skills"><span>07</span>Skills</a></li>
-      <li><a href="#contact"><span>08</span>Contact</a></li>
-    </ol>
-  </nav>
-  <div class="rail-foot">
-    <div class="progress-rd" aria-hidden="true">
-      <div class="pbar"><i id="scroll-mark"></i></div>
-      <p><span>Sheet <b id="sheet-no">00</b></span><span><b id="depth">0</b>% read</span></p>
-    </div>
-    <ul class="rail-links">
-      <li><a class="rail-link" href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-      <li><a class="rail-link" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>
-      <li><a class="rail-link" href="mailto:connor.weinhouse@duke.edu">Email</a></li>
-    </ul>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="me" href="#intro">Connor Weinhouse</a>
+  <nav id="main-nav" aria-label="Sections"><ul>
+    <li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <button type="button" id="theme-btn">Dark</button>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+</div></header>
 
 <main id="main">
 
-<section class="sec" id="intro" aria-labelledby="intro-title">
-<div class="hero">
-    <div class="hero-name">
-      <div class="kicker"><span class="label"><b>Duke University</b> · Pratt School of Engineering · Class of 2030</span></div>
-      <h1><span>Connor</span> <span class="ol">Weinhouse</span></h1>
-    </div>
-    <div class="hero-copy">
-      <p class="statement">Electrical and Computer Engineering student, engineer, researcher, and builder. I build, test, and improve <em>real systems</em>.</p>
-      <p class="lede">My work runs from medical devices and mechanical systems to competition robots and computational models: automating a repetitive blood-bank workflow, documenting defense hardware for the shop floor, and modeling how the Palisades Fire spread in about a second per run, and building a real-time restaurant ordering system.</p>
-      <ul class="fields" aria-label="Fields I work in">
-        <li><svg class="sym" aria-hidden="true"><use href="#g-bio"/></svg>Biomedical devices</li>
-        <li><svg class="sym" aria-hidden="true"><use href="#g-mech"/></svg>Mechanical systems</li>
-        <li><svg class="sym" aria-hidden="true"><use href="#g-robo"/></svg>Robotics</li>
-        <li><svg class="sym" aria-hidden="true"><use href="#g-aero"/></svg>Aerospace</li>
-        <li><svg class="sym" aria-hidden="true"><use href="#g-comp"/></svg>Computational modeling</li>
-        <li><svg class="sym" aria-hidden="true"><use href="#g-soft"/></svg>Software</li>
-      </ul>
-      <ul class="proof" aria-label="Highlights">
-        <li><a href="#cram-impact"><b>Provisional patent</b><span>CRAM device · App. 63/873,185</span></a></li>
-        <li><a href="#cram-impact"><b>AABB 2026</b><span>Selected to present the CRAM</span></a></li>
-        <li><a href="#wildfire"><b>arXiv preprint</b><span>First author · wildfire model</span></a></li>
-        <li><a href="#robotics"><b>3rd place</b><span>FTC SoCal Regionals</span></a></li>
-      </ul>
-      <p class="seeking">Open to engineering internships, research positions, and part-time or remote roles at startups.</p>
+<section class="hero dark" id="intro" aria-labelledby="intro-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="intro-title">Connor Weinhouse</h1>
+      <p class="statement">Electrical and Computer Engineering student, engineer, researcher, and builder. I build, test, and improve real systems.</p>
+      <p class="glance">Duke University, Pratt School of Engineering, class of 2030. Machine learning concentration, intended second major in Computer Science. Based in Durham, NC.</p>
       <div class="btns">
-        <a class="btn primary" href="#work">View projects</a>
+        <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        <a class="btn" href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="#contact">Contact</a>
       </div>
     </div>
-    <div class="rig">
-      <ol class="callouts" aria-label="At a glance">
-        <li><span class="tag"><small>Program · B.S.E.</small>Electrical &amp; Computer Engineering</span><span class="leader" aria-hidden="true"></span></li>
-        <li><span class="tag"><small>Concentration</small>Machine learning</span><span class="leader" aria-hidden="true"></span></li>
-        <li><span class="tag"><small>Intended second major</small>Computer Science</span><span class="leader" aria-hidden="true"></span></li>
-        <li><span class="tag"><small>Class of</small>2030</span><span class="leader" aria-hidden="true"></span></li>
-        <li><span class="tag"><small>Based</small>Durham, NC</span><span class="leader" aria-hidden="true"></span></li>
-      </ol>
-      <figure class="frame"><img src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000"></figure>
+    <img class="portrait" src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000">
+  </div>
+  <div class="trails"><svg id="trails" role="group" aria-label="My projects from 2022 to now, drawn as light trails" preserveAspectRatio="none"></svg></div>
+  <div class="wrap trail-ui">
+    <div class="readout" id="readout" aria-live="polite" aria-atomic="true"></div>
+    <div>
+      <div class="shutter"><label for="shutter"><span>Shutter open until</span><output id="shutter-out" for="shutter">Dec 2026</output></label><input type="range" id="shutter" min="4" max="54" step="1" value="54"></div>
+      <p class="key"><span><i></i>Ongoing</span><span><i class="off"></i>Finished</span><span>Longer trail, longer project</span></p>
     </div>
   </div>
+  <div class="proof"><div class="wrap"><ul aria-label="Highlights">
+    <li><a href="#cram-impact"><b>Provisional patent</b><span>CRAM device, App. 63/873,185</span></a></li>
+    <li><a href="#cram-impact"><b>AABB 2026</b><span>Presented the CRAM</span></a></li>
+    <li><a href="#wildfire"><b>arXiv preprint</b><span>First author, wildfire model</span></a></li>
+    <li><a href="#robotics"><b>3rd place</b><span>FTC SoCal Regionals</span></a></li>
+  </ul></div></div>
 </section>
 
-<section class="sec rv" id="fields" aria-labelledby="fields-title">
-  <div class="dim"><span><b>01</b> · Fields</span><span class="line" aria-hidden="true"></span><span>Legend</span></div>
-  <div class="sec-head"><h2 class="d-lg" id="fields-title">What I work on</h2><p class="lede">Each field has a symbol. You’ll see them on every project so you can find the evidence that matters to you.</p></div>
-  <div class="legend">
-      <div class="lg-row"><svg class="sym" aria-hidden="true"><use href="#g-bio"/></svg><h3>Biomedical devices</h3><p>Clinical workflow analysis, device design, and product-quality testing.</p><ul><li><a href="#cram"><span>01</span>CRAM resuspension device</a></li></ul></div>
-      <div class="lg-row"><svg class="sym" aria-hidden="true"><use href="#g-mech"/></svg><h3>Mechanical &amp; aerospace</h3><p>SolidWorks, Fusion 360, fabrication drawings, change control, and mechanisms.</p><ul><li><a href="#applied"><span>03</span>Applied Companies internship</a></li><li><a href="#cram-design"><span>01</span>CRAM rack-and-pinion drive</a></li><li><a href="#sweeper"><span>04</span>InvenTeam bike-lane sweeper</a></li></ul></div>
-      <div class="lg-row"><svg class="sym" aria-hidden="true"><use href="#g-robo"/></svg><h3>Robotics</h3><p>Competition robots designed, built, and iterated on a season clock, plus team leadership.</p><ul><li><a href="#robotics"><span>05</span>FTC 19198 &amp; VEX 54545X</a></li></ul></div>
-      <div class="lg-row"><svg class="sym" aria-hidden="true"><use href="#g-comp"/></svg><h3>Computational modeling</h3><p>Python, geospatial satellite data, model calibration, and uncertainty analysis.</p><ul><li><a href="#wildfire"><span>02</span>Palisades Fire spread model</a></li></ul></div>
-      <div class="lg-row"><svg class="sym" aria-hidden="true"><use href="#g-soft"/></svg><h3>Software &amp; real-time systems</h3><p>Full-stack web apps, APIs, databases, and live sync between devices.</p><ul><li><a href="#pos"><span>06</span>Real-time restaurant POS</a></li></ul></div>
-    </div>
-</section>
-
-<section class="sec rv" id="work" aria-labelledby="work-title">
-  <div class="dim"><span><b>02</b> · Work</span><span class="line" aria-hidden="true"></span><span>Drawing register</span></div>
-  <div class="sec-head"><h2 class="d-lg" id="work-title">What I’ve built</h2><p class="lede">Filter by field and hover a record to preview it. Select a record to jump to its full case file below.</p></div>
-  <div class="filters" role="group" aria-label="Filter projects by field" id="filters"></div>
-  <div class="reg-wrap" data-register="work"></div>
-  <div class="duke-proj" id="duke-projects">
-    <span class="label">In progress at Duke · first-year team projects</span>
-    <ul>
-      <li>
-        <div class="dp-head"><span class="dp-syms" aria-hidden="true"><svg class="sym"><use href="#g-comp"/></svg><svg class="sym"><use href="#g-robo"/></svg></span><b>Gait-analysis tracker</b><span class="dp-course">EGR 105L</span></div>
-        <p>A team-built tool for measuring how a person walks. I’m coding it in Python, and the next step is setting it up with an Arduino. We work in sprints; the first is complete.</p>
-        <ul class="tags"><li>Python</li><li>Arduino</li><li>Sprint-based teamwork</li></ul>
-      </li>
-      <li>
-        <div class="dp-head"><span class="dp-syms" aria-hidden="true"><svg class="sym"><use href="#g-bio"/></svg><svg class="sym"><use href="#g-mech"/></svg></span><b>Outdoor IV pole</b><span class="dp-course">EGR 101L</span></div>
-        <p>An IV pole designed for patients at Duke University Hospital who need to stay connected to an IV when they go outside. We designed it with a real client, starting from what those patients need. It’s now heading into hospital compliance testing, and the hospital plans to pay for more units.</p>
-        <ul class="tags"><li>Client-based design</li><li>Patient-centered</li><li>Duke University Hospital</li></ul>
-      </li>
-    </ul>
+<section class="sec" id="projects" aria-labelledby="projects-title"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="projects-title">Projects</h2>
+    <p class="lead">My work runs from medical devices and mechanical systems to competition robots, computational models, and software: automating a repetitive blood-bank workflow, documenting defense hardware for the shop floor, modeling how the Palisades Fire spread in about a second per run, and building a real-time restaurant ordering system.</p>
   </div>
-</section>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects by field"></div>
+  <p class="filter-note" id="filter-note" aria-live="polite">Each case file covers the problem, my role, the approach, and what the numbers do and don’t show.</p>
 
-<section class="sec" id="case-files" aria-labelledby="case-files-title">
-  <div class="dim"><span><b>03</b> · Case files</span><span class="line" aria-hidden="true"></span><span>Full write-ups</span></div>
-  <div class="sec-head"><h2 class="d-lg" id="case-files-title">Case files</h2><p class="lede">The full write-up for each project: the problem, my role, the approach, and what the numbers do and don’t show. The CRAM is my largest project, so it comes first.</p></div>
-  <div class="cf-list">
-<article class="cf-item featured" id="cram" aria-labelledby="cram-title">
-<div class="casefile">
-      <div class="cf-copy">
-        <span class="stamp">Provisional patent filed</span>
-        <h3 class="d-lg" id="cram-title">Automating cryoprecipitate resuspension</h3>
-        <p class="lede">As co-founder, co-inventor, and owner of CE Bioengineering, I built a motorized roller device that replaces manual blood-bag massaging in cryo production. It was piloted at the UCLA Blood &amp; Platelet Center.</p>
-              </div>
-      <div>
-        <div class="viewport"><div class="vp-bar"><span>CRAM · front section</span><span>render</span></div><img src="img/cram-front-cutaway.jpg" alt="CAD render, front section view of the CRAM device: a white housing with the motorized roller assembly inside the blood-bag channel." width="1600" height="1031"></div>
-        <ol class="progress" aria-label="From problem to result">
-          <li><span class="st">01 Problem</span><div class="pic note"><div><b>~50×</b>per day, by hand</div></div><p>Technicians massage each cryo bag manually, with repetitive-strain risk.</p></li>
-          <li><span class="st">02 Concept</span><div class="pic cad" style="background:var(--stage)"><img src="img/cram-roller-extracted.jpg" alt="Render of the roller carriage pulled out of the housing."></div><p>A motorized roller on a rack-and-pinion drive.</p></li>
-          <li><span class="st">03 Prototype</span><div class="pic"><img src="media/cram-bench.jpg" alt="Bench prototype with the roller over a plasma bag." style="--op:50% 55%"></div><p>Bench unit proves the roller travel on a bag.</p></li>
-          <li><span class="st">04 Pilot</span><div class="pic"><img src="media/cram-clinic.jpg" alt="Technician loading a cryo bag into the device in the lab." style="--op:50% 42%"></div><p>Piloted at the UCLA Blood &amp; Platelet Center.</p></li>
-          <li><span class="st">05 Result</span><div class="pic fit"><img src="img/cram-poster.jpg" alt="The AABB 2026 CRAM poster."></div><p>5/5 pools pass QC; selected for AABB 2026.</p></li>
-        </ol>
-      </div>
+<article class="project featured" id="cram" aria-labelledby="cram-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="shot "><img src="img/cram-front-cutaway.jpg" alt="CAD render, front section view of the CRAM device: a white housing with the motorized roller assembly inside the blood-bag channel." width="1600" height="1031" loading="lazy"></div>
+    <div class="p-copy">
+      <h3 id="cram-title">Automating cryoprecipitate resuspension</h3>
+      <p class="kind">Biomedical device, provisional patent filed</p>
+      <p class="lead">As co-founder, co-inventor, and owner of CE Bioengineering, I built a motorized roller device that replaces manual blood-bag massaging in cryo production. It was piloted at the UCLA Blood &amp; Platelet Center.</p>
+      <dl class="facts"><dt>Role</dt><dd>Co-founder, co-inventor, owner</dd><dt>Cycle</dt><dd>105 seconds, two bags at a time</dd><dt>Labor</dt><dd>About 8 technician hours a week of manual work removed</dd><dt>Volume</dt><dd>About 50 resuspensions a day at the center</dd><dt>Quality</dt><dd>5 of 5 pools met fibrinogen and Factor VIII thresholds</dd><dt>Built with</dt><dd>CAD, rack-and-pinion drive, motorized roller, custom PCB, Arduino</dd><dt>Patent</dt><dd>Provisional, App. 63/873,185</dd><dt>Status</dt><dd>Presented at AABB 2026</dd></dl>
     </div>
-<div class="readouts">
-      <div class="readout"><span class="label">Cycle time</span><div class="rd-val"><span data-count="105">105</span><i>s</i></div><div class="rd-scale" aria-hidden="true"><span class="mk" style="--p:58.3%"></span><span class="ends"><span>0</span><span>180 s</span></span></div><p>Two bags per cycle, the most efficient protocol tested.</p></div>
-      <div class="readout"><span class="label">Labor removed</span><div class="rd-val"><span data-count="8" data-prefix="~">~8</span><i>tech-hrs / wk</i></div><p>Repetitive manual resuspension work eliminated.</p></div>
-      <div class="readout"><span class="label">Throughput</span><div class="rd-val"><span data-count="50" data-prefix="~">~50</span><i>/ day</i></div><p>Daily resuspensions at the center.</p></div>
-      <div class="readout"><span class="label">Quality control</span><div class="rd-val">5/5<i>pools</i></div><div class="rd-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p>Met or exceeded fibrinogen and Factor VIII thresholds.</p></div>
-    </div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="cram-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="cram-body" role="region" aria-labelledby="cram-title"><div class="cf-inner" inert>
-<div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>Role</span><b>Co-founder, co-inventor, owner</b></div>
-      <div><span>Setting</span><b>UCLA Blood &amp; Platelet Center</b></div>
-      <div><span>IP</span><b class="num">App. 63/873,185</b></div>
-      <div><span>Status</span><b>Selected, AABB 2026</b></div>
-    </div>
-<div class="viewport" style="margin-bottom:28px">
-    <div class="vp-bar"><span>CRAM · isometric cutaway</span><span>housing · drive · roller</span></div>
+  </div>
+  <ol class="steps" aria-label="From problem to result">
+    <li><b>Problem</b><div class="pic"><strong>~50×</strong>per day, by hand</div><p>Technicians massage each cryo bag manually, with repetitive-strain risk.</p></li>
+    <li><b>Concept</b><div class="pic"><img src="img/cram-roller-extracted.jpg" alt="Render of the roller carriage pulled out of the housing." loading="lazy"></div><p>A motorized roller on a rack-and-pinion drive.</p></li>
+    <li><b>Prototype</b><div class="pic"><img src="media/cram-bench.jpg" alt="Bench prototype with the roller over a plasma bag." style="--op:50% 55%" loading="lazy"></div><p>Bench unit proves the roller travel on a bag.</p></li>
+    <li><b>Pilot</b><div class="pic"><img src="media/cram-clinic.jpg" alt="Technician loading a cryo bag into the device in the lab." style="--op:50% 42%" loading="lazy"></div><p>Piloted at the UCLA Blood &amp; Platelet Center.</p></li>
+    <li><b>Result</b><div class="pic fit"><img src="img/cram-poster.jpg" alt="The AABB 2026 CRAM poster." loading="lazy"></div><p>5/5 pools pass QC; presented at AABB 2026.</p></li>
+  </ol>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<div class="viewport">
+    
     <img src="img/cram-iso-banner.jpg" alt="Isometric cutaway render of CRAM showing the housing, the rack-and-pinion drive on the side wall, and the central roller inside the channel." width="1230" height="720">
   </div>
 
@@ -863,18 +106,16 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
       <a href="#cram-next">Learned &amp; next</a>
     </nav>
     <div>
-      <section class="cs" id="cram-problem">
-        <span class="label">The workflow problem</span>
-        <h4 class="d-md">A decades-old manual step with an injury risk</h4>
+      <section class="cs" id="cram-problem"><p class="cs-name">The workflow problem</p><div class="cs-main">
+        <h4>A decades-old manual step with an injury risk</h4>
         <div class="prose">
           <p>Cryoprecipitate (“cryo”) is a blood product rich in fibrinogen and Factor VIII, used to help patients form clots. After cryo is extracted from slowly thawed plasma, each unit has to be <strong>resuspended by hand</strong>: a technician massages the bag until the precipitate goes back into solution.</p>
           <p>At the UCLA Blood &amp; Platelet Center that happens about <strong>50 times a day</strong>. The motion is repetitive and puts lab staff at risk of musculoskeletal strain injury, and no standardized automated solution existed that addressed the hazard while protecting product quality.</p>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-needs">
-        <span class="label">User needs &amp; constraints</span>
-        <h4 class="d-md">What the device had to get right</h4>
+      <section class="cs" id="cram-needs"><p class="cs-name">User needs &amp; constraints</p><div class="cs-main">
+        <h4>What the device had to get right</h4>
         <dl class="spec">
           <dt>Quality</dt><dd>Resuspended units must still meet fibrinogen and Factor VIII QC requirements after pooling.</dd>
           <dt>Workflow</dt><dd>Fit the existing process: resuspend individual units before they are pooled, per institutional protocol.</dd>
@@ -882,111 +123,103 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
           <dt>Ergonomics</dt><dd>Remove the manual massaging entirely, not just reduce it.</dd>
           <dt>Handling</dt><dd>Technicians load and unload bags by hand, so the channel and lid have to be easy to access.</dd>
         </dl>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-role">
-        <span class="label">My role</span>
-        <h4 class="d-md">Co-founder, co-inventor, and owner</h4>
+      <section class="cs" id="cram-role"><p class="cs-name">My role</p><div class="cs-main">
+        <h4>Co-founder, co-inventor, and owner</h4>
         <div class="prose">
           <p>I co-founded and co-own CE Bioengineering LLC and co-invented the CRAM with a team from the Department of Pathology and Laboratory Medicine at the David Geffen School of Medicine at UCLA. The work ran from studying how technicians actually resuspend cryo, through mechanism design and prototyping, to testing the device in the blood-bank lab.</p>
           <p>My focus was the device itself: designing the mechanism and engineering it for continuous duty, so it could run the center’s daily volume at a consistent 105-second cycle.</p>
           <p class="people"><span class="label">Team</span><br>Connor Weinhouse (Duke), Ean Yucel, Mikayla Weinhouse, Zhen Mei, Alyssa Ziman (UCLA Pathology &amp; Laboratory Medicine)</p>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-design">
-        <span class="label">Mechanical &amp; electromechanical design</span>
-        <h4 class="d-md">A roller that travels the bag like a technician’s hands</h4>
+      <section class="cs" id="cram-design"><p class="cs-name">Mechanical &amp; electromechanical design</p><div class="cs-main">
+        <h4>A roller that travels the bag like a technician’s hands</h4>
         <div class="prose">
           <p>The CRAM is a base member with a removable, coupled lid. Inside, a <strong>rack-and-pinion drive</strong> mounted to the housing walls carries a <strong>motorized roller</strong> axially along the blood-bag channel. As the roller travels, it presses on the plasma bag and reproduces the kneading motion of manual massaging. A dual-motor roller assembly drives both sides of the carriage.</p>
+          <p>The working device combines machined and 3D-printed parts, and a custom PCB with an Arduino controls the motors.</p>
         </div>
         <div class="gallery">
           <figure class="wide"><div class="stage"><img src="img/cram-roller-extracted.jpg" alt="Render of the CRAM housing with the roller carriage pulled out to the side, showing its drive gears, motors, and roller." loading="lazy" width="1400" height="960"></div><figcaption>Roller carriage withdrawn from the housing. The pinion gears on each side engage the racks set into the walls.</figcaption></figure>
           <figure><div class="stage"><img src="img/cram-rack-pinion.jpg" alt="Side view render: a black gear rack runs along the housing wall with a grey pinion gear engaged near one end, above a slot for the carriage axle." loading="lazy" width="1325" height="1400"></div><figcaption>Rack-and-pinion drive, side view.</figcaption></figure>
           <figure><div class="stage"><img src="img/cram-roller-assembly.jpg" alt="Render of the roller carriage on its own: a frame with bearings at each corner, two motors, and a white roller hanging beneath." loading="lazy" width="1169" height="1400"></div><figcaption>Roller carriage with its motors and corner bearings.</figcaption></figure>
-          <figure class="wide"><div class="paperfig" style="background:#fff"><img src="img/cram-rack-drawing.jpg" alt="Dark CAD side view of the housing wall showing the rack, pinion gear, and axle slots." loading="lazy" width="996" height="706"></div><figcaption>Side-wall CAD view: rack, pinion, and the axle slot that guides the carriage.</figcaption></figure>
+          <figure class="wide"><div class="paperfig"><img src="img/cram-rack-drawing.jpg" alt="Dark CAD side view of the housing wall showing the rack, pinion gear, and axle slots." loading="lazy" width="996" height="706"></div><figcaption>Side-wall CAD view: rack, pinion, and the axle slot that guides the carriage.</figcaption></figure>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-proto">
-        <span class="label">Prototyping &amp; implementation</span>
-        <h4 class="d-md">From the bench to the blood-bank lab</h4>
+      <section class="cs" id="cram-proto"><p class="cs-name">Prototyping &amp; implementation</p><div class="cs-main">
+        <h4>From the bench to the blood-bank lab</h4>
         <div class="prose"><p>The bench prototype proved out the roller travel on a plasma bag. The device then went into the UCLA lab, where technicians loaded real cryo units into it.</p></div>
         <div class="vids">
           <figure><video src="media/cram-bench.mp4" poster="media/cram-bench.jpg" controls muted loop playsinline preload="metadata" aria-label="Bench prototype of CRAM: the roller travels back and forth over a plasma bag inside a dark 3D-printed frame."></video><figcaption>Bench prototype: the roller sweeping a bag through the channel.</figcaption></figure>
           <figure><video src="media/cram-clinic.mp4" poster="media/cram-clinic.jpg" controls muted loop playsinline preload="metadata" aria-label="A gloved technician loads a cryo bag into the CRAM on a lab bench while staff watch."></video><figcaption>In the lab: a technician loading a unit.</figcaption></figure>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-test">
-        <span class="label">Testing</span>
-        <h4 class="d-md">Does automation keep the product good?</h4>
+      <section class="cs" id="cram-test"><p class="cs-name">Testing</p><div class="cs-main">
+        <h4>Does automation keep the product good?</h4>
         <div class="prose">
           <p>Cryo was extracted from slowly thawed plasma per institutional protocol, and the CRAM resuspended each unit before pooling. Fibrinogen and Factor VIII activity in the resulting 5-unit pools were measured for QC compliance by Vitalant’s Specialty Lab (Coagulation) in Pittsburgh. The most efficient protocol was <strong>two bags massaged at once for 105 seconds</strong>.</p>
         </div>
         <div class="tablewrap">
           <table>
-            <caption class="label" style="text-align:left;padding:10px 12px;caption-side:top">5-unit pre-pool cryo, resuspended by CRAM</caption>
+            <caption>5-unit pre-pool cryo, resuspended by CRAM</caption>
             <thead><tr><th>Pool</th><th>ABO/Rh</th><th>Volume (mL)</th><th>Fibrinogen (mg)</th><th>Factor VIII (U)</th><th>QC</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>O+</td><td>135.0</td><td>1,689</td><td>560</td><td class="pass">PASS</td></tr>
-              <tr><td>2</td><td>O+</td><td>128.0</td><td>1,705</td><td>511</td><td class="pass">PASS</td></tr>
-              <tr><td>3</td><td>O+</td><td>132.0</td><td>2,363</td><td>414</td><td class="pass">PASS</td></tr>
-              <tr><td>4</td><td>O+</td><td>128.0</td><td>2,765</td><td>572</td><td class="pass">PASS</td></tr>
-              <tr><td>5</td><td>O+</td><td>125.0</td><td>1,664</td><td>576</td><td class="pass">PASS</td></tr>
+              <tr><td>1</td><td>O+</td><td>135.0</td><td>1,689</td><td>560</td><td>Pass</td></tr>
+              <tr><td>2</td><td>O+</td><td>128.0</td><td>1,705</td><td>511</td><td>Pass</td></tr>
+              <tr><td>3</td><td>O+</td><td>132.0</td><td>2,363</td><td>414</td><td>Pass</td></tr>
+              <tr><td>4</td><td>O+</td><td>128.0</td><td>2,765</td><td>572</td><td>Pass</td></tr>
+              <tr><td>5</td><td>O+</td><td>125.0</td><td>1,664</td><td>576</td><td>Pass</td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>All five pools met or exceeded QC thresholds for both fibrinogen and Factor VIII. Source: AABB 2026 poster.</figcaption>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-impact">
-        <span class="label">Measured impact &amp; recognition</span>
-        <h4 class="d-md">What it changed</h4>
+      <section class="cs" id="cram-impact"><p class="cs-name">Measured impact &amp; recognition</p><div class="cs-main">
+        <h4>What it changed</h4>
         <div class="metrics" role="list">
           <div class="metric" role="listitem"><span class="label">Labor</span><div class="v num">~8<small>hrs / wk</small></div><p>Technician time on manual massaging eliminated</p></div>
           <div class="metric" role="listitem"><span class="label">Volume</span><div class="v num">~50<small>/ day</small></div><p>Resuspensions at the center</p></div>
           <div class="metric" role="listitem"><span class="label">Cycle</span><div class="v num">105<small>s</small></div><p>Two bags per cycle</p></div>
         </div>
-        <div class="split" style="margin-top:8px">
+        <div class="split">
           <div class="prose">
             <p><strong>Provisional patent filed</strong> (U.S. Application No. 63/873,185).</p>
-            <p><strong>Selected for presentation at the 2026 AABB Annual Meeting</strong> (Atlanta, October 17–19, 2026), the main conference for blood banking and transfusion medicine, with about 3,600 expected attendees.</p>
+            <p><strong>Presented at the 2026 AABB Annual Meeting</strong> (Atlanta, October 17–19, 2026), the main conference for blood banking and transfusion medicine, with about 3,600 expected attendees.</p>
           </div>
-          <figure><img src="img/cram-poster.jpg" alt="The CRAM AABB 2026 poster with background, methods, results table, conclusion, and two device renders." loading="lazy" style="border:1px solid var(--rule)"><figcaption>AABB 2026 poster.</figcaption></figure>
+          <figure><img src="img/cram-poster.jpg" alt="The CRAM AABB 2026 poster with background, methods, results table, conclusion, and two device renders." loading="lazy"><figcaption>AABB 2026 poster.</figcaption></figure>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="cram-next">
-        <span class="label">What I learned &amp; next steps</span>
-        <h4 class="d-md">Where it goes from here</h4>
+      <section class="cs" id="cram-next"><p class="cs-name">What I learned &amp; next steps</p><div class="cs-main">
+        <h4>Where it goes from here</h4>
         <div class="twocol">
           <div class="callout"><span class="label">Learned</span><p>In a blood bank, a device is judged on the product first. Removing the manual step only counted once fibrinogen and FVIII yields held up, so the QC study mattered as much as the mechanism.</p><p>Watching technicians work defined the requirements better than any spec I could have written alone.</p></div>
           <div class="callout"><span class="label">Next</span><p>Scale to simultaneous multi-unit resuspension and parallel pool production.</p><p>Test across more pools, blood types, and technicians to build a larger quality dataset.</p></div>
         </div>
-      </section>
+      </div></section>
     </div>
   </div>
-</div></div>
+</div></details>
 </article>
-<article class="cf-item" id="wildfire" aria-labelledby="wildfire-title">
-<div class="cf-summary"><figure class="cf-thumb" data-thumb="wildfire"></figure>
-<div class="case-head">
-    <span class="label">Sheet 01.2 · Computational research · Independent research · Sep 2025 – present</span>
-    <h3 class="d-md" id="wildfire-title">Mapping the Palisades Fire with a cellular automaton</h3>
-    <p class="lede">A fast, transparent Python model of wildfire spread that reproduces the final burn scar of the January 2025 Palisades Fire, and an honest account of how certain that fit is. arXiv preprint; currently under peer review at <i>Fire Technology</i>.</p>
-    <div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>Role</span><b>First author, with Jameson Augustin</b></div>
-      <div><span>Stack</span><b>Python · GeoPandas · NumPy</b></div>
-      <div><span>Grid</span><b class="num">100 m cells</b></div>
-      <div><span>Status</span><b>Under peer review</b></div>
+<article class="project" id="wildfire" aria-labelledby="wildfire-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="shot white"><img src="img/wf-comparison.png" alt="Three panels: observed burn area, predicted burn area, and a comparison of the two." width="1800" height="440" loading="lazy"></div>
+    <div class="p-copy">
+      <h3 id="wildfire-title">Mapping the Palisades Fire with a cellular automaton</h3>
+      <p class="kind">Computational research, independent</p>
+      <p class="lead">A fast, transparent Python model of wildfire spread that reproduces the final burn scar of the January 2025 Palisades Fire, and an honest account of how certain that fit is. arXiv preprint; currently under peer review at <i>Fire Technology</i>.</p>
+      <dl class="facts"><dt>Role</dt><dd>First author, with Jameson Augustin</dd><dt>Result</dt><dd>F1 0.711, 86% recall, 1.22 s per run</dd><dt>Grid</dt><dd>100 m cells</dd><dt>Built with</dt><dd>Python, GeoPandas, NumPy, Sentinel-2, ERA5, Copernicus DEM, VIIRS</dd><dt>Status</dt><dd>Under peer review</dd></dl><div class="btns"><a class="btn" href="https://arxiv.org/abs/2510.09708" target="_blank" rel="noopener">Read the arXiv preprint</a></div>
     </div>
-    <div class="btns"><a class="btn" href="https://arxiv.org/abs/2510.09708" target="_blank" rel="noopener">arXiv preprint ↗</a></div>
-  </div></div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="wildfire-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="wildfire-body" role="region" aria-labelledby="wildfire-title"><div class="cf-inner" inert>
-<figure style="margin-bottom:28px">
-    <div class="paperfig" style="background:#fff;border:1px solid var(--rule);padding:10px"><img src="img/wf-comparison.png" alt="Three panels: the observed burn area, the model's predicted burn area, and a comparison map where white is correctly predicted, red is over-prediction, and blue is missed area." width="1800" height="440"></div>
+  </div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<figure>
+    <div class="paperfig"><img src="img/wf-comparison.png" alt="Three panels: the observed burn area, the model's predicted burn area, and a comparison map where white is correctly predicted, red is over-prediction, and blue is missed area." width="1800" height="440"></div>
     <figcaption>Observed scar, predicted scar, and comparison (white = true positive, red = false positive, blue = false negative).</figcaption>
   </figure>
 
@@ -1000,50 +233,51 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
       <a href="#wf-next">Learned &amp; next</a>
     </nav>
     <div>
-      <section class="cs" id="wf-q">
-        <span class="label">The question</span>
-        <h4 class="d-md">Can a simple, fast model reproduce a real fire?</h4>
+      <section class="cs" id="wf-q"><p class="cs-name">The question</p><div class="cs-main">
+        <h4>Can a simple, fast model reproduce a real fire?</h4>
         <div class="prose">
           <p>The Palisades Fire began on January 7, 2025. CAL FIRE reported 23,448 acres burned and 6,837 structures destroyed. Established fire-behavior systems such as FARSITE are physically detailed but data-hungry. I wanted to test whether a <strong>compact cellular automaton</strong>, driven only by vegetation, wind, and terrain, could reproduce the final spatial pattern of one fire while running in about a second.</p>
           <p>This is a retrospective case study, not a forecast. The goal was to find out what a transparent local-rule model can and can’t capture.</p>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="wf-data">
-        <span class="label">Data</span>
-        <h4 class="d-md">Four open-access datasets</h4>
+      <section class="cs" id="wf-data"><p class="cs-name">Data</p><div class="cs-main">
+        <h4>Four open-access datasets</h4>
         <dl class="spec">
           <dt>Sentinel-2 L2A</dt><dd>Pre- and post-fire imagery for NDVI (vegetation) and NBR/dNBR (burn severity)</dd>
           <dt>ERA5</dt><dd>Hourly 10-m wind speed and direction</dd>
           <dt>Copernicus GLO-30</dt><dd>Elevation and slope</dd>
           <dt>VIIRS</dt><dd>Active-fire detections for the ignition location</dd>
         </dl>
-        <figure><div class="paperfig" style="background:#fff;border:1px solid var(--rule);padding:10px"><img src="img/wf-dnbr.png" alt="Left: a dNBR change map colored from green to red. Right: the cleaned binary burn mask derived from it." loading="lazy" width="1400" height="637"></div><figcaption>dNBR change map and the cleaned burn mask (dNBR &gt; 0.30) used as ground truth.</figcaption></figure>
-      </section>
+        <figure><div class="paperfig"><img src="img/wf-dnbr.png" alt="Left: a dNBR change map colored from green to red. Right: the cleaned binary burn mask derived from it." loading="lazy" width="1400" height="637"></div><figcaption>dNBR change map and the cleaned burn mask (dNBR &gt; 0.30) used as ground truth.</figcaption></figure>
+      </div></section>
 
-      <section class="cs" id="wf-model">
-        <span class="label">The model</span>
-        <h4 class="d-md">Local rules on a 100-meter grid</h4>
+      <section class="cs" id="wf-model"><p class="cs-name">The model</p><div class="cs-main">
+        <h4>Local rules on a 100-meter grid</h4>
         <div class="prose">
           <p>Each grid cell is unburned, burning, or burned. At each step, an unburned cell can ignite from any of its eight burning neighbors with a probability set by its vegetation class and scaled up or down by <strong>wind alignment</strong> and <strong>slope</strong>. Sparse vegetation (NDVI &lt; 0.40) can’t ignite.</p>
           <p>Four free parameters were calibrated with 50 random trials, maximizing F1 against the burn mask.</p>
         </div>
-      </section>
+        <div class="demo">
+          <p><strong>Try the idea.</strong> A simplified version of the same rules on invented terrain. It is not the calibrated model or the Palisades data. Gray cells have too little vegetation to burn.</p>
+          <canvas id="ca" width="120" height="60" role="img" aria-label="Grid of cells on invented terrain. When run, burning cells spread outward from the center, faster downwind and uphill."></canvas>
+          <div class="demo-ui"><button class="btn" type="button" id="ca-run">Run</button><label for="ca-wind">Wind from <input type="range" id="ca-wind" min="0" max="345" step="15" value="45"><output id="ca-wind-out" for="ca-wind">45°</output></label></div>
+          <p id="ca-out" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div></section>
 
-      <section class="cs" id="wf-results">
-        <span class="label">Results</span>
-        <h4 class="d-md">Strong recall, one second per run</h4>
+      <section class="cs" id="wf-results"><p class="cs-name">Results</p><div class="cs-main">
+        <h4>Strong recall, one second per run</h4>
         <div class="metrics" role="list">
           <div class="metric" role="listitem"><span class="label">F1 (best run)</span><div class="v num">0.711</div><p>Spatial agreement with the observed scar</p></div>
           <div class="metric" role="listitem"><span class="label">Recall</span><div class="v num">86<small>%</small></div><p>Share of the burned area the model captured</p></div>
           <div class="metric" role="listitem"><span class="label">Runtime</span><div class="v num">1.22<small>s</small></div><p>Mean time per simulation</p></div>
         </div>
-        <p style="color:var(--ink-2)">Precision was 0.605. The model over-predicts at the edges, which you can see as the red band in the comparison map above.</p>
-      </section>
+        <p>Precision was 0.605. The model over-predicts at the edges, which you can see as the red band in the comparison map above.</p>
+      </div></section>
 
-      <section class="cs" id="wf-uncertainty">
-        <span class="label">Uncertainty</span>
-        <h4 class="d-md">Reporting the number that didn’t flatter me</h4>
+      <section class="cs" id="wf-uncertainty"><p class="cs-name">Uncertainty</p><div class="cs-main">
+        <h4>Reporting the number that didn’t flatter me</h4>
         <div class="prose">
           <p>Peer review pushed me to rerun the archived code and ask how stable that 0.711 really was. Across 30 stochastic runs at the same parameters, <strong>median F1 was 0.603</strong>, and some runs died out early. Changing the dNBR threshold from 0.20 to 0.40 moved the reference burn area from 26,297 to 20,843 acres. I rewrote the paper around these results: the 0.711 is an in-sample fit to one fire, not proof that the model predicts others.</p>
         </div>
@@ -1051,156 +285,61 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
           <figure><div class="paperfig"><img src="img/wf-sensitivity.png" alt="Chart of F1 score across one-at-a-time parameter changes, each with wide error bars spanning roughly 0 to 0.75." loading="lazy" width="1400" height="672"></div><figcaption>One-at-a-time parameter sensitivity, 30 runs each.</figcaption></figure>
           <figure><div class="paperfig"><img src="img/wf-threshold.png" alt="Six burn masks at dNBR thresholds 0.20, 0.30, and 0.40, raw and cleaned, with acreage for each." loading="lazy" width="1400" height="902"></div><figcaption>How the burn-mask threshold changes the “truth.”</figcaption></figure>
         </div>
-      </section>
+      </div></section>
 
-      <section class="cs" id="wf-next">
-        <span class="label">What I learned &amp; next steps</span>
-        <h4 class="d-md">From case study to something testable</h4>
+      <section class="cs" id="wf-next"><p class="cs-name">What I learned &amp; next steps</p><div class="cs-main">
+        <h4>From case study to something testable</h4>
         <div class="twocol">
           <div class="callout"><span class="label">Learned</span><p>A single stochastic run can make a model look better than it is. Ensembles and sensitivity sweeps belong in the first draft, not the revision.</p><p>The choice of ground truth is itself a modeling decision.</p></div>
           <div class="callout"><span class="label">Next</span><p>Test on separate fires, calibrate against spread over time, add fuel and structure data, and compare head-to-head with established fire-behavior systems.</p></div>
         </div>
         <div class="btns">
-          <a class="btn primary" href="https://arxiv.org/abs/2510.09708" target="_blank" rel="noopener">Read the arXiv preprint ↗</a>
+          <a class="btn primary" href="https://arxiv.org/abs/2510.09708" target="_blank" rel="noopener">Read the arXiv preprint</a>
         </div>
-        <p style="color:var(--ink-3);font-size:.86rem">The arXiv preprint (v1, October 2025) is the original version. The uncertainty analysis above comes from the peer-review revision.</p>
-      </section>
+        <p>The arXiv preprint (v1, October 2025) is the original version. The uncertainty analysis above comes from the peer-review revision.</p>
+      </div></section>
     </div>
   </div>
-</div></div>
+</div></details>
 </article>
-<article class="cf-item" id="applied" aria-labelledby="applied-title">
-<div class="cf-summary"><figure class="cf-thumb" data-thumb="applied"></figure>
-<div class="case-head">
-    <span class="label">Sheet 01.3 · Mechanical &amp; aerospace · Internship · Jun – Aug 2025</span>
-    <h3 class="d-md" id="applied-title">Engineering Intern (Aerospace / Mechanical), Applied Companies</h3>
-    <p class="lede">Eight weeks turning designs into documents a production floor can build from, for environmental control systems on defense programs.</p>
-    <div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>Tool</span><b>SolidWorks</b></div>
-      <div><span>Drawings</span><b class="num">90+</b></div>
-      <div><span>Programs</span><b class="num">4 defense</b></div>
-      <div><span>Location</span><b>Santa Clarita, CA</b></div>
-    </div>
-  </div></div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="applied-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="applied-body" role="region" aria-labelledby="applied-title"><div class="cf-inner" inert>
-<div class="metrics" role="list" style="margin-bottom:12px">
-    <div class="metric" role="listitem"><span class="label">Builds</span><div class="v num">7<small>units</small></div><p>Military-grade climate-control units delivered in 8 weeks</p></div>
-    <div class="metric" role="listitem"><span class="label">Quality</span><div class="v num">14<small>errors</small></div><p>Design errors caught before they caused rework</p></div>
-    <div class="metric" role="listitem"><span class="label">Change control</span><div class="v num">6<small>ECNs</small></div><p>Engineering change notices spanning 90+ component drawings</p></div>
-  </div>
-  <div class="case-body">
-    <nav class="toc" aria-label="Applied Companies case file sections">
-      <a href="#ap-work">The work</a>
-      <a href="#ap-programs">Programs</a>
-      <a href="#ap-learned">What I learned</a>
-    </nav>
-    <div>
-      <section class="cs" id="ap-work">
-        <span class="label">The work</span>
-        <h4 class="d-md">Documentation that gets hardware built on schedule</h4>
-        <div class="prose">
-          <p>Applied Companies builds environmental control systems (ECS) for aerospace and defense customers. I helped deliver <strong>7 military-grade climate-control units in 8 weeks</strong> by producing fabrication lists and checking manufacturing outlines against the design. That checking caught <strong>14 design errors</strong> before they caused rework.</p>
-          <p>I also simplified <strong>52 SolidWorks models</strong> for defense programs including Kratos APU and RTX, which made internal work 180% more efficient.</p>
-          <p>Under senior-engineer supervision, I completed <strong>6 engineering change notices (ECNs)</strong> covering <strong>more than 90 SolidWorks drawings</strong> for Anduril Menace-I, clearing them for production release. Every revised dimension and note has to stay consistent across the drawing set, because the part gets built exactly as drawn.</p>
-        </div>
-      </section>
-      <section class="cs" id="ap-programs">
-        <span class="label">Programs supported</span>
-        <h4 class="d-md">Four defense programs</h4>
-        <ul class="tags"><li>IBCS</li><li>Kratos APU</li><li>Anduril Menace-I</li><li>RTX OPS</li></ul>
-        <p style="color:var(--ink-2)">Support included SolidWorks drawing work and technical manuals.</p>
-        <ul class="tags"><li>SolidWorks</li><li>Engineering drawings</li><li>ECNs</li><li>Fabrication planning</li><li>Technical manuals</li></ul>
-      </section>
-      <section class="cs" id="ap-learned">
-        <span class="label">What I learned</span>
-        <div class="callout"><p>Designing a part and documenting it are two different skills. In a revision-controlled environment, a change to one drawing ripples through the whole set, so I learned to model with the drawing and the build in mind.</p></div>
-      </section>
+<article class="project" id="iv-pole" aria-labelledby="iv-pole-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="sheet"><p class="big">82 s<small>to attach the pole to a wheelchair</small></p><dl><dt>Design criteria met</dt><dd>5 of 5</dd><dt>Maneuverability</dt><dd>4.8 / 5</dd><dt>Stable on slopes up to</dt><dd>10°</dd><dt>Patients planned for</dt><dd>40+</dd></dl></div>
+    <div class="p-copy">
+      <h3 id="iv-pole-title">An IV pole that lets children go outside</h3>
+      <p class="kind">First-year engineering design, EGR 101L, with Duke Children’s Hospital</p>
+      <p class="lead">A wheelchair-attachable IV pole designed for pediatric patients at Duke University Hospital who need to stay connected to an IV when they go outside. It met all five of our design criteria and is heading into hospital compliance testing.</p>
+      <dl class="facts"><dt>Role</dt><dd>Physical design, planning, and client coordination</dd><dt>Team</dt><dd>Five first-year engineers</dd><dt>Built with</dt><dd>SolidWorks, rapid prototyping, user testing</dd><dt>Next</dt><dd>Compliance testing, then more units paid for by the hospital</dd></dl>
     </div>
   </div>
-</div></div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+
+  <div class="cs"><p class="cs-name">The need</p><div class="cs-main"><h4>Time outside, without leaving the IV behind</h4><div class="prose"><p>Some children in the hospital need to stay connected to an IV, which makes it hard to go outside. We worked with a real client at Duke, starting from what those patients need.</p></div></div></div>
+  <div class="cs"><p class="cs-name">The design</p><div class="cs-main"><h4>A pole that rides with the wheelchair</h4><dl class="spec"><dt>Attachment</dt><dd>An adjustable clamp fixes the pole to the wheelchair’s axle.</dd><dt>Stability</dt><dd>A tip-resistant base keeps it steady on grass, gravel, and 10° slopes.</dd><dt>Tools</dt><dd>SolidWorks, rapid prototyping, and user testing.</dd></dl></div></div>
+  <div class="cs"><p class="cs-name">Testing</p><div class="cs-main"><h4>All five design criteria met</h4><div class="metrics"><div class="metric"><div class="v">4.8<small>out of 5</small></div><p>Maneuverability rating</p></div><div class="metric"><div class="v">82<small>s</small></div><p>Time to attach</p></div><div class="metric"><div class="v">5/5</div><p>Design criteria met</p></div></div></div></div>
+  <div class="cs"><p class="cs-name">My role and what’s next</p><div class="cs-main"><div class="prose"><p>I led physical design, planning, and client coordination for the five-person team.</p><p>The pole is heading into hospital compliance testing. The hospital plans to pay for more units, meant for more than 40 pediatric patients.</p></div></div></div>
+</div></details>
 </article>
-<article class="cf-item" id="sweeper" aria-labelledby="sweeper-title">
-<div class="cf-summary"><figure class="cf-thumb" data-thumb="sweeper"></figure>
-<div class="case-head">
-    <span class="label">Sheet 01.4 · Invention · Lemelson-MIT InvenTeam · Oct 2023 – Apr 2026</span>
-    <h3 class="d-md" id="sweeper-title">Clearing protected bike lanes that street sweepers can’t reach</h3>
-    <p class="lede">I founded and led a Lemelson-MIT InvenTeam that designed a debris-clearing device for protected bike lanes too narrow for standard street sweepers. We partnered with Los Angeles city officials to deploy it, clearing 4 miles of protected lanes.</p>
-    <div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>Role</span><b>Founder &amp; leader</b></div>
-      <div><span>Team</span><b class="num">13 students</b></div>
-      <div><span>Impact</span><b class="num">4 mi cleared</b></div>
-      <div><span>Partner</span><b>LA city officials</b></div>
-    </div>
-  </div></div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="sweeper-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="sweeper-body" role="region" aria-labelledby="sweeper-title"><div class="cf-inner" inert>
-<div class="split">
-    <figure><div class="viewport"><div class="vp-bar"><span>Sweeper · concept</span><span>render</span></div><img src="img/sweeper-concept.jpg" alt="Concept render of the sweeper robot: a rounded white body with a front intake slot and two circular brushes at the front corners." width="1137" height="923"></div><figcaption>Concept render of the autonomous sweeper.</figcaption></figure>
-    <div class="prose">
-      <p><strong>The problem.</strong> Streets with protected bike lanes see about 90% fewer injuries per mile, and LA County plans more than 800 miles of new bikeways by 2032. But the barriers that protect riders also keep sweeper trucks out, so glass, cans, and gravel pile up. Debris is especially dangerous for scooters and skateboards, and it washes into storm drains.</p>
-      <p><strong>Two concepts.</strong> We first designed a bike-mounted sweeper with corner brushes and a detachable bag. We then developed an autonomous robot that could clean without a volunteer rider and handle everything from bottles to sand.</p>
-      <p><strong>The design.</strong> Two inward-rotating polypropylene brushes funnel debris onto a conveyor that climbs a 30° ramp into an internal bin, with a vacuum behind it for fine grit. LiDAR, RGB cameras, and ultrasonic sensors detect obstacles and debris, GPS plans the route, and eight swappable 12.6 V lithium-ion packs power it. Warning lights keep it visible at night.</p>
+<article class="project" id="pos" aria-labelledby="pos-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="shot "><img src="img/pos-kitchen-phone.jpg" alt="Kitchen display showing table T3 ready for pickup with a highlighted nut allergy note, beside the server’s phone." width="1662" height="874" loading="lazy"></div>
+    <div class="p-copy">
+      <h3 id="pos-title">A real-time ordering system for a restaurant rush</h3>
+      <p class="kind">Software, engineering take-home, solo build</p>
+      <p class="lead">A phone app for servers and a live kitchen display that stay in sync. Servers send orders from the table, the kitchen sees them instantly, and status changes flow back to the server’s phone. I built and deployed it in about ten days, starting with no JavaScript experience.</p>
+      <dl class="facts"><dt>Front end</dt><dd>React, Tailwind, PWA</dd><dt>Back end</dt><dd>FastAPI, PostgreSQL</dd><dt>Sync</dt><dd>WebSockets</dd><dt>Offline</dt><dd>Orders are saved on the phone and sent once it reconnects</dd><dt>Timeline</dt><dd>About 10 days</dd></dl><div class="btns"><a class="btn" href="https://serv-pos.onrender.com" target="_blank" rel="noopener">Open the live app</a><a class="btn" href="https://github.com/connorweinhouse-code/serv-pos" target="_blank" rel="noopener">See the code on GitHub</a></div>
     </div>
   </div>
-  <div style="margin-top:28px">
-    <div class="twocol">
-      <div class="callout"><span class="label">How it started</span><p>A teammate described skating to school through littered bike lanes. We did a patent search before designing anything and found no autonomous device built for protected lanes.</p></div>
-      <div class="callout"><span class="label">Result</span><p>Working with LA city officials, we deployed the team’s device and cleared 4 miles of protected bike lanes.</p></div>
-    </div>
-  </div>
-</div></div>
-</article>
-<article class="cf-item" id="robotics" aria-labelledby="robotics-title">
-<div class="cf-summary"><figure class="cf-thumb" data-thumb="robotics"></figure>
-<div class="case-head">
-    <span class="label">Sheet 01.5 · Robotics · FTC &amp; VEX · 2022 – 2026</span>
-    <h3 class="d-md" id="robotics-title">Competition robotics, from lead engineer to team founder</h3>
-    <p class="lede">Four years of designing robots on a season clock: I led mechanical design for Crossroads FTC Team 19198 and co-founded an independent VEX team.</p>
-    <div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>FTC</span><b class="num">Team 19198</b></div>
-      <div><span>Result</span><b>3rd, SoCal Regionals</b></div>
-      <div><span>VEX</span><b class="num">Team 54545X</b></div>
-      <div><span>Award</span><b>2024 Judges Award</b></div>
-    </div>
-  </div></div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="robotics-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="robotics-body" role="region" aria-labelledby="robotics-title"><div class="cf-inner" inert>
-<div class="robot-grid">
-    <figure><img src="img/ftc-robot-front.jpg" alt="FTC robot from the front: a 3D-printed blue intake with green compliant wheels, a Limelight camera above it, aluminum channel framing, and a purple game ball in front." width="608" height="776"><figcaption>Team 19198 robot: 3D-printed intake with compliant wheels and a Limelight vision camera.</figcaption></figure>
-    <figure><img src="img/ftc-robot-rear.jpg" alt="The FTC robot from behind with a black ROBORUNNERS side panel, mecanum wheels, a large ring gear, and a blue 3D-printed shooter hood." width="730" height="726"><figcaption>Rear view: geared turret ring, shooter hood, and mecanum drive.</figcaption></figure>
-  </div>
-  <div class="twocol" style="margin-top:28px">
-    <div class="callout"><span class="label">FTC Team 19198 · Lead Engineer · Oct 2022 – May 2026</span><p>Led a <strong style="color:var(--ink)">15-student mechanical design team</strong> to engineer two robots, placing <strong style="color:var(--ink)">3rd at FTC SoCal Regionals</strong>. The work covered mechanism design, CAD, 3D-printed parts, and integration under the game’s size and rule limits.</p></div>
-    <div class="callout"><span class="label">VEX Team 54545X · Co-founder &amp; Leader · Oct 2023 – May 2026</span><p>Co-founded an independent team and directed robot design, winning the <strong style="color:var(--ink)">2024 VEX Robotics Judges Award</strong>.</p></div>
-  </div>
-  <div class="cs" style="margin-top:12px">
-    <span class="label">What I learned</span>
-    <p style="color:var(--ink-2)">A competition season is a design cycle with a hard deadline. Mechanisms get built, broken, and rebuilt between events, and leading the team meant deciding what to fix now and what to redesign after.</p>
-  </div>
-</div></div>
-</article>
-<article class="cf-item" id="pos" aria-labelledby="pos-title">
-<div class="cf-summary"><figure class="cf-thumb" data-thumb="pos"></figure>
-<div class="case-head">
-    <span class="label">Sheet 01.6 · Software · Engineering take-home · Dec 2026</span>
-    <h3 class="d-md" id="pos-title">A real-time ordering system for a restaurant rush</h3>
-    <p class="lede">A phone app for servers and a live kitchen display that stay in sync. Servers send orders from the table, the kitchen sees them instantly, and status changes flow back to the server’s phone. I built and deployed it in about ten days, starting with no JavaScript experience.</p>
-    <div class="titleblock" style="border-top:1px solid var(--ink)">
-      <div><span>Front end</span><b>React · Tailwind · PWA</b></div>
-      <div><span>Back end</span><b>FastAPI · PostgreSQL</b></div>
-      <div><span>Sync</span><b>WebSockets</b></div>
-      <div><span>Timeline</span><b class="num">~10 days</b></div>
-    </div>
-    <div class="btns"><a class="btn" href="https://serv-pos.onrender.com" target="_blank" rel="noopener">Live app ↗</a><a class="btn" href="https://github.com/connorweinhouse-code/serv-pos" target="_blank" rel="noopener">GitHub ↗</a></div>
-  </div></div>
-<button class="cf-toggle" type="button" aria-expanded="false" aria-controls="pos-body"><span class="cf-lbl">Open full case file</span><i aria-hidden="true"></i></button>
-<div class="cf-body" id="pos-body" role="region" aria-labelledby="pos-title"><div class="cf-inner" inert>
-<figure style="margin-bottom:28px">
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<figure>
     <div class="viewport"><img src="img/pos-kitchen-phone.jpg" alt="The kitchen display on a laptop showing table T3 under Ready for pickup, with a classic burger marked no onions, add bacon and a highlighted nut allergy note. Beside it, the server's phone shows a banner reading T3 is ready to serve." width="1662" height="874" loading="lazy"></div>
     <figcaption>The kitchen marks T3 ready, and the server’s phone gets the alert at the same moment.</figcaption>
   </figure>
-  <div class="metrics" role="list" style="margin-bottom:12px">
+  <div class="metrics" role="list">
     <div class="metric" role="listitem"><span class="label">Screens</span><div class="v num">3<small>views</small></div><p>Server phone app, kitchen display, and a manager view for staff, tables, and the menu</p></div>
     <div class="metric" role="listitem"><span class="label">Sync</span><div class="v num">Live</div><p>Every order and status change pushed to all screens over WebSockets</p></div>
     <div class="metric" role="listitem"><span class="label">Offline</span><div class="v num">0<small>lost</small></div><p>Orders sent without signal are saved on the phone and sent once it reconnects</p></div>
@@ -1213,100 +352,211 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
       <a href="#pos-learned">What I learned</a>
     </nav>
     <div>
-      <section class="cs" id="pos-brief">
-        <span class="label">The brief</span>
-        <h4 class="d-md">Software that holds up in a dinner rush</h4>
+      <section class="cs" id="pos-brief"><p class="cs-name">The brief</p><div class="cs-main">
+        <h4>Software that holds up in a dinner rush</h4>
         <div class="prose">
           <p>The task was a lightweight point-of-sale system: a mobile app where servers pick a table, build an order with modifiers and special instructions, and send it, plus a kitchen display that shows each ticket with the time since it was sent and lets staff update its status in real time.</p>
           <p>The hard part isn’t the screens. It’s what happens when Wi-Fi drops mid-order, a server taps send twice, or two cooks tap the same ticket at once.</p>
         </div>
-      </section>
-      <section class="cs" id="pos-built">
-        <span class="label">What I built</span>
-        <h4 class="d-md">Three views, one live data stream</h4>
+      </div></section>
+      <section class="cs" id="pos-built"><p class="cs-name">What I built</p><div class="cs-main">
+        <h4>Three views, one live data stream</h4>
         <div class="prose">
           <p><strong>Server app.</strong> An installable phone app: pick a table and seat, add items with modifiers and notes, review, and send. Servers can follow each order’s status and see when it’s ready.</p>
           <p><strong>Kitchen display.</strong> Tickets grouped by dish, with seat tags, highlighted allergy notes, and a running timer. Start, Ready, and Recall update every screen at once. The kitchen can also mark a dish sold out (“86” it), and the server app greys it out immediately.</p>
           <p><strong>Manager view.</strong> Edit servers, tables, seats, and the full menu with prices, without touching code.</p>
         </div>
         <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind</li><li>PWA</li><li>FastAPI</li><li>SQLModel</li><li>PostgreSQL</li><li>WebSockets</li><li>Render</li></ul>
-      </section>
-      <section class="cs" id="pos-design">
-        <span class="label">Design decisions</span>
-        <h4 class="d-md">Built for the edge cases</h4>
+      </div></section>
+      <section class="cs" id="pos-design"><p class="cs-name">Design decisions</p><div class="cs-main">
+        <h4>Built for the edge cases</h4>
+        <ol class="flow" aria-label="Path of an order through the system">
+          <li><b>Server’s phone</b>Gives the order an ID. Holds it in an outbox if the network drops.</li>
+          <li><b>FastAPI and PostgreSQL</b>Recognizes a repeated ID and only moves a status forward.</li>
+          <li><b>Every screen</b>Gets the change over WebSockets, on the kitchen display and the phones.</li>
+        </ol>
         <div class="prose">
           <p><strong>No duplicate orders.</strong> Each order gets an ID on the phone when it’s started, so if a send is retried, the server recognizes it and doesn’t create a second ticket.</p>
           <p><strong>No conflicting taps.</strong> Statuses only move forward, and each update checks the current status first, so when two people tap at once, exactly one wins and the other screen refreshes.</p>
           <p><strong>Offline-safe.</strong> If the network drops, orders wait in an outbox on the phone and send automatically on reconnect. Screens reconnect on their own and reload anything they missed.</p>
           <p><strong>Honest history.</strong> Menu items are archived rather than deleted, and each order keeps the price it was sold at, so past orders stay accurate after the menu changes.</p>
         </div>
-      </section>
-      <section class="cs" id="pos-learned">
-        <span class="label">What I learned</span>
+      </div></section>
+      <section class="cs" id="pos-learned"><p class="cs-name">What I learned</p><div class="cs-main">
         <div class="callout"><p>I built this with AI coding tools, which let me move fast in a stack I’d never used. My job was deciding what to build, choosing the architecture, testing the failure cases, and understanding every part well enough to explain it. The lesson carried over from hardware: the system is only as good as how it behaves when something goes wrong.</p></div>
-        <p style="color:var(--ink-2);margin-top:14px">Next, to scale to many restaurants: per-restaurant data, Redis to connect multiple server instances, and logins with roles.</p>
-      </section>
+        <p>Next, to scale to many restaurants: per-restaurant data, Redis to connect multiple server instances, and logins with roles.</p>
+      </div></section>
     </div>
   </div>
-</div></div>
+</div></details>
 </article>
-  </div>
-</section>
-
-<section class="sec rv" id="method" aria-labelledby="method-title">
-  <div class="dim"><span><b>04</b> · Method</span><span class="line" aria-hidden="true"></span><span>Signal trace</span></div>
-  <div class="sec-head"><h2 class="d-lg" id="method-title">How I work</h2><p class="lede">The same five stages show up in every project. Here is the evidence for each one.</p></div>
-  <div class="trace pre" id="trace">
-      <svg class="line" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
-        <path class="base" d="M0 60 H1000"/>
-        <path id="trace-path" d="M0 60 H80 L100 60 L110 30 L120 75 L130 60 H280 L300 60 L310 20 L322 80 L334 60 H480 L500 60 L510 34 L520 72 L530 60 H680 L700 60 L710 12 L724 84 L736 60 H880 L900 60 L910 26 L920 76 L930 60 H1000"/>
-        <circle cx="110" cy="30" r="5"/><circle cx="310" cy="20" r="5"/><circle cx="510" cy="34" r="5"/><circle cx="710" cy="12" r="5"/><circle cx="910" cy="26" r="5"/>
-      </svg>
-      <ol class="stages">
-        <li><span class="n">01 · RESEARCH</span><h3>Watch the work</h3><p>Studied how technicians resuspend cryo by hand. Ran a patent search before designing the bike-lane sweeper.</p><a href="#cram-problem">CRAM workflow →</a></li>
-        <li><span class="n">02 · DESIGN</span><h3>Model it</h3><p>Rack-and-pinion roller carriage in CAD. 90+ SolidWorks drawings under change control.</p><a href="#applied">Applied Companies →</a></li>
-        <li><span class="n">03 · PROTOTYPE</span><h3>Build it</h3><p>A bench CRAM unit before the lab pilot. Two competition robots for FTC Team 19198.</p><a href="#robotics">Robotics →</a></li>
-        <li><span class="n">04 · TEST</span><h3>Measure it</h3><p>5 of 5 cryo pools met QC. The wildfire model was run 30 times per parameter set.</p><a href="#cram-test">QC results →</a></li>
-        <li><span class="n">05 · ITERATE</span><h3>Revise it</h3><p>When reanalysis gave a median F1 of 0.603, I rewrote the wildfire paper around the uncertainty.</p><a href="#wf-uncertainty">Wildfire revision →</a></li>
-      </ol>
+<article class="project" id="applied" aria-labelledby="applied-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="sheet"><p class="big">90+<small>SolidWorks drawings taken through change control</small></p><dl><dt>Units delivered</dt><dd>7 in 8 weeks</dd><dt>Design errors caught</dt><dd>14</dd><dt>Models simplified</dt><dd>52</dd><dt>Change notices</dt><dd>6</dd></dl></div>
+    <div class="p-copy">
+      <h3 id="applied-title">Engineering Intern (Aerospace / Mechanical), Applied Companies</h3>
+      <p class="kind">Internship, Santa Clarita, CA</p>
+      <p class="lead">Eight weeks turning designs into documents a production floor can build from, for environmental control systems on defense programs.</p>
+      <dl class="facts"><dt>Role</dt><dd>Engineering intern</dd><dt>Programs</dt><dd>4 defense</dd><dt>Built with</dt><dd>SolidWorks, ECNs, fabrication lists, model simplification</dd></dl>
     </div>
-</section>
+  </div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<div class="metrics" role="list">
+    <div class="metric" role="listitem"><span class="label">Builds</span><div class="v num">7<small>units</small></div><p>Military-grade climate-control units delivered in 8 weeks</p></div>
+    <div class="metric" role="listitem"><span class="label">Quality</span><div class="v num">14<small>errors</small></div><p>Design errors caught before they caused rework</p></div>
+    <div class="metric" role="listitem"><span class="label">Change control</span><div class="v num">6<small>ECNs</small></div><p>Engineering change notices spanning 90+ component drawings</p></div>
+  </div>
+  <div class="case-body">
+    <nav class="toc" aria-label="Applied Companies case file sections">
+      <a href="#ap-work">The work</a>
+      <a href="#ap-programs">Programs</a>
+      <a href="#ap-learned">What I learned</a>
+    </nav>
+    <div>
+      <section class="cs" id="ap-work"><p class="cs-name">The work</p><div class="cs-main">
+        <h4>Documentation that gets hardware built on schedule</h4>
+        <div class="prose">
+          <p>Applied Companies builds environmental control systems (ECS) for aerospace and defense customers. I helped deliver <strong>7 military-grade climate-control units in 8 weeks</strong> by producing fabrication lists and checking manufacturing outlines against the design. That checking caught <strong>14 design errors</strong> before they caused rework.</p>
+          <p>I also simplified <strong>52 SolidWorks models</strong> for defense programs including Kratos APU and RTX, which made internal work 180% more efficient.</p>
+          <p>Under senior-engineer supervision, I completed <strong>6 engineering change notices (ECNs)</strong> covering <strong>more than 90 SolidWorks drawings</strong> for Anduril Menace-I, clearing them for production release. Every revised dimension and note has to stay consistent across the drawing set, because the part gets built exactly as drawn.</p>
+        </div>
+      </div></section>
+      <section class="cs" id="ap-programs"><p class="cs-name">Programs supported</p><div class="cs-main">
+        <h4>Four defense programs</h4>
+        <ul class="tags"><li>IBCS</li><li>Kratos APU</li><li>Anduril Menace-I</li><li>RTX OPS</li></ul>
+        <p>Support included SolidWorks drawing work and technical manuals.</p>
+        <ul class="tags"><li>SolidWorks</li><li>Engineering drawings</li><li>ECNs</li><li>Fabrication planning</li><li>Technical manuals</li></ul>
+      </div></section>
+      <section class="cs" id="ap-learned"><p class="cs-name">What I learned</p><div class="cs-main">
+        <div class="callout"><p>Designing a part and documenting it are two different skills. In a revision-controlled environment, a change to one drawing ripples through the whole set, so I learned to model with the drawing and the build in mind.</p></div>
+      </div></section>
+    </div>
+  </div>
+</div></details>
+</article>
+<article class="project" id="sweeper" aria-labelledby="sweeper-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="shot crop"><img src="img/sweeper-concept.jpg" alt="Concept render of the sweeper robot with two front brushes." width="1137" height="923" loading="lazy"></div>
+    <div class="p-copy">
+      <h3 id="sweeper-title">Clearing protected bike lanes that street sweepers can’t reach</h3>
+      <p class="kind">Invention, Lemelson-MIT InvenTeam</p>
+      <p class="lead">I founded and led a Lemelson-MIT InvenTeam that designed a debris-clearing device for protected bike lanes too narrow for standard street sweepers. We partnered with Los Angeles city officials to deploy it, clearing 4 miles of protected lanes.</p>
+      <dl class="facts"><dt>Role</dt><dd>Founder and leader</dd><dt>Team</dt><dd>13 students</dd><dt>Result</dt><dd>4 miles of lanes cleared with LA city officials</dd><dt>Built with</dt><dd>Fusion 360, concept design, sensor selection, patent search, trade study</dd></dl>
+    </div>
+  </div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<div class="prose">
+      <p><strong>The problem.</strong> Streets with protected bike lanes see about 90% fewer injuries per mile, and LA County plans more than 800 miles of new bikeways by 2032. But the barriers that protect riders also keep sweeper trucks out, so glass, cans, and gravel pile up. Debris is especially dangerous for scooters and skateboards, and it washes into storm drains.</p>
+      <p><strong>Two concepts.</strong> We first designed a bike-mounted sweeper with corner brushes and a detachable bag. We then developed an autonomous robot that could clean without a volunteer rider and handle everything from bottles to sand.</p>
+      <p><strong>The design.</strong> Two inward-rotating polypropylene brushes funnel debris onto a conveyor that climbs a 30° ramp into an internal bin, with a vacuum behind it for fine grit. I modeled the 24-inch-wide collection system in Fusion 360. LiDAR, RGB cameras, and ultrasonic sensors detect obstacles and debris, GPS plans the route, and eight swappable 12.6 V lithium-ion packs power it. Warning lights keep it visible at night.</p>
+    </div>
+  <div><div class="twocol">
+      <div class="callout"><span class="label">How it started</span><p>A teammate described skating to school through littered bike lanes. We did a patent search before designing anything and found no autonomous device built for protected lanes.</p></div>
+      <div class="callout"><span class="label">Result</span><p>Working with LA city officials, we deployed the team’s device and cleared 4 miles of protected bike lanes.</p></div>
+    </div>
+  </div>
+</div></details>
+</article>
+<article class="project" id="robotics" aria-labelledby="robotics-title">
+  <div class="span"></div>
+  <div class="p-head">
+    <div class="shot crop"><img src="img/ftc-robot-front.jpg" alt="FTC Team 19198 robot with a 3D-printed intake and Limelight camera." width="608" height="776" loading="lazy"></div>
+    <div class="p-copy">
+      <h3 id="robotics-title">Competition robotics, from lead engineer to team founder</h3>
+      <p class="kind">FTC and VEX</p>
+      <p class="lead">Four years of designing robots on a season clock: I led mechanical design for Crossroads FTC Team 19198 and co-founded an independent VEX team.</p>
+      <dl class="facts"><dt>FTC 19198</dt><dd>Lead engineer. 3rd at SoCal Regionals, 23rd of 5,264 teams in autonomous scoring</dd><dt>VEX 54545X</dt><dd>Co-founder. 2024 Judges Award</dd><dt>Built with</dt><dd>Mechanism design, CAD, 3D-printed parts, integration</dd></dl>
+    </div>
+  </div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
+<div class="robot-grid">
+    <figure><img src="img/ftc-robot-front.jpg" alt="FTC robot from the front: a 3D-printed blue intake with green compliant wheels, a Limelight camera above it, aluminum channel framing, and a purple game ball in front." width="608" height="776"><figcaption>Team 19198 robot: 3D-printed intake with compliant wheels and a Limelight vision camera.</figcaption></figure>
+    <figure><img src="img/ftc-robot-rear.jpg" alt="The FTC robot from behind with a black ROBORUNNERS side panel, mecanum wheels, a large ring gear, and a blue 3D-printed shooter hood." width="730" height="726"><figcaption>Rear view: geared turret ring, shooter hood, and mecanum drive.</figcaption></figure>
+  </div>
+  <div class="twocol">
+    <div class="callout"><span class="label">FTC Team 19198, Lead Engineer, Oct 2022 – May 2026</span><p>Led a <strong>15-student mechanical design team</strong> to engineer two robots, placing <strong>3rd at FTC SoCal Regionals</strong>. The work covered mechanism design, CAD, 3D-printed parts, and integration under the game’s size and rule limits.</p><p>I designed a 360° turret shooter with back rollers that cancel ball spin and motor speed that adjusts with distance. The robot tracks its position with dead-wheel odometry, encoders, and an IMU, and ranked 23rd of 5,264 teams in autonomous scoring.</p></div>
+    <div class="callout"><span class="label">VEX Team 54545X, Co-founder &amp; Leader, Oct 2023 – May 2026</span><p>Co-founded an independent team and directed robot design, winning the <strong>2024 VEX Robotics Judges Award</strong>.</p></div>
+  </div>
+  <div class="cs"><p class="cs-name">What I learned</p><div class="cs-main"><p>A competition season is a design cycle with a hard deadline. Mechanisms get built, broken, and rebuilt between events, and leading the team meant deciding what to fix now and what to redesign after.</p></div></div>
+</div></details>
+</article>
+<article class="project" id="portfolio" aria-labelledby="portfolio-title">
+  <div class="span"></div>
+  <div class="p-head solo">
+    
+    <div class="p-copy">
+      <h3 id="portfolio-title">This website</h3>
+      <p class="kind">Software and design</p>
+      <p class="lead">A portfolio drawn as a long exposure. It’s a static site with no framework, built so that adding a project means adding one line of data and one write-up.</p>
+      <dl class="facts"><dt>Role</dt><dd>Direction, content, and build</dd><dt>Built with</dt><dd>HTML, CSS, JavaScript, SVG, canvas, Netlify</dd></dl><div class="btns"><a class="btn" href="https://github.com/connorweinhouse-code/portfolio" target="_blank" rel="noopener">See the code on GitHub</a></div>
+    </div>
+  </div>
+  <details class="case"><summary>Open case file</summary>
+<div class="case-in">
 
-<section class="sec" id="about" aria-labelledby="about-title">
-  <div class="dim"><span><b>05</b> · About</span><span class="line" aria-hidden="true"></span><span>Off the clock</span></div>
+  <div class="cs"><p class="cs-name">The idea</p><div class="cs-main"><h4>A timeline drawn like a long exposure</h4><div class="prose"><p>My photographs let traffic draw the lines, so this site does the same with my work. Each project is a trail, its length is the time I spent on it, and its color says whether it’s finished. The same dates draw the line above every project.</p></div></div></div>
+  <div class="cs"><p class="cs-name">How it’s built</p><div class="cs-main"><h4>A few small files and no framework</h4><dl class="spec"><dt>Data</dt><dd>Project dates and fields live in one short file. The trails, project lines, and filters are all drawn from it.</dd><dt>Trails</dt><dd>SVG paths computed in the browser and redrawn to fit the screen. Each one is a real link that works from the keyboard.</dd><dt>Fire demo</dt><dd>A cellular automaton on a canvas, using a simplified form of the rules in my wildfire model.</dd><dt>Hosting</dt><dd>Static files on Netlify, with no build step.</dd></dl></div></div>
+  <div class="cs"><p class="cs-name">Before this</p><div class="cs-main"><div class="prose"><p>Earlier versions looked like a set of engineering drawings, with numbered sheets and a drawing register. I kept the case files and the parts list, and rebuilt everything around them. I built the site with AI coding tools, deciding the direction and the content myself.</p></div></div></div>
+</div></details>
+</article>
+<article class="project" id="gait" aria-labelledby="gait-title">
+  <div class="span"></div>
+  <div class="minor"><div><h3 id="gait-title">Gait-analysis tracker</h3><p class="kind">Team project, EGR 105L, complete</p></div><div class="p-copy"><p class="lead">A team-built tool for measuring how a person walks. A micro:bit worn on the lower back records motion, and our Python code turns the recordings into measurements of gait. I was responsible for the tilt analysis. We worked in milestones, and all of them are complete.</p><ul class="tags"><li>Python</li><li>micro:bit</li><li>Accelerometer data</li><li>Sprint-based teamwork</li></ul></div></div>
+</article>
+<article class="project" id="tutoring" aria-labelledby="tutoring-title">
+  <div class="span"></div>
+  <div class="minor"><div><h3 id="tutoring-title">Mathematics Scholars’ Initiative</h3><p class="kind">Founder and outreach lead</p></div><div class="p-copy"><p class="lead">Weekly math tutoring for more than 20 underprivileged students ages 7 to 18. I managed 13 volunteer tutors, and handled recruiting, scheduling, and curriculum support.</p><ul class="tags"><li>Leadership</li><li>Teaching</li><li>Recruiting</li></ul></div></div>
+</article>
+</div></section>
+
+<section class="sec" id="about" aria-labelledby="about-title" style="padding-top:0"><div class="wrap">
   <div class="about-top">
-    <figure><img class="portrait" src="img/santorini.jpg" alt="Connor smiling on whitewashed steps in Santorini, with blue church domes and the caldera behind him." width="827" height="1100" loading="lazy" style="object-fit:cover;object-position:50% 20%;width:100%;border:1px solid var(--rule)"><figcaption>Santorini, Greece.</figcaption></figure>
-    <div style="display:grid;gap:20px">
-      <h2 class="d-lg" id="about-title">I like problems I can see up close.</h2>
+    <figure><img src="img/santorini.jpg" alt="Connor smiling on whitewashed steps in Santorini, with blue church domes and the caldera behind him." width="827" height="1100" loading="lazy"><figcaption>Santorini, Greece.</figcaption></figure>
+    <div class="about-copy">
+      <h2 id="about-title">I like problems I can see up close.</h2>
       <div class="prose">
         <p>I’m Connor Weinhouse, an Electrical and Computer Engineering student at Duke’s Pratt School of Engineering, concentrating in machine learning. The projects I care about most start with watching someone struggle with a task: a technician kneading blood bags about fifty times a day, a skater weaving around broken glass in a bike lane, a city trying to understand how a fire moved through its hills.</p>
         <p>From there I like the whole loop. I talk to the people doing the work, sketch and model a fix, build it, test it against the constraints that matter, and change it when the data says I’m wrong. That loop has taken me through medical devices, defense hardware documentation, competition robotics, and satellite data.</p>
       </div>
-    </div>
-  </div>
-  <div class="sub-sec">
-    <div class="split">
-      <div class="sec-head" style="margin:0"><span class="label">What I’m exploring next</span><h3 class="d-md">At Duke and beyond</h3></div>
+      <h3>At Duke and beyond</h3>
       <div class="prose">
         <p>I’m studying Electrical and Computer Engineering with a concentration in machine learning. I want to keep building devices and computational tools people can trust because their limits are stated clearly. I’m also drawn to the other half of the problem: how a good device actually gets funded, built, and into the hands of the people who need it.</p>
         <p>I’m looking for research labs, device teams, and internships where I can own a piece of a real system.</p>
       </div>
     </div>
   </div>
-  <div class="sub-sec">
-  <div class="beyond">
-      <div class="sec-head" style="margin:0"><span class="label">Beyond the projects</span><h3 class="d-md">Bill of materials</h3><p class="lede">Every assembly has a parts list. Here’s mine.</p></div>
+  <div class="block trace" id="how">
+    <div class="sec-head"><h3>How I work</h3><p class="lead">The same five stages show up in every project. Here is the evidence for each one.</p></div>
+    <svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H80 L100 60 L110 30 L120 75 L130 60 H280 L300 60 L310 20 L322 80 L334 60 H480 L500 60 L510 34 L520 72 L530 60 H680 L700 60 L710 12 L724 84 L736 60 H880 L900 60 L910 26 L920 76 L930 60 H1000"/></svg>
+    <ol class="stages"><li><h4><span>Research</span>Watch the work</h4><p>Studied how technicians resuspend cryo by hand. Ran a patent search before designing the bike-lane sweeper.</p><a href="#cram-problem">CRAM workflow</a></li><li><h4><span>Design</span>Model it</h4><p>Rack-and-pinion roller carriage in CAD. 90+ SolidWorks drawings under change control.</p><a href="#applied">Applied Companies</a></li><li><h4><span>Prototype</span>Build it</h4><p>A bench CRAM unit before the lab pilot. Two competition robots for FTC Team 19198.</p><a href="#robotics">Robotics</a></li><li><h4><span>Test</span>Measure it</h4><p>5 of 5 cryo pools met QC. The wildfire model was run 30 times per parameter set.</p><a href="#cram-test">QC results</a></li><li><h4><span>Iterate</span>Revise it</h4><p>When reanalysis gave a median F1 of 0.603, I rewrote the wildfire paper around the uncertainty.</p><a href="#wf-uncertainty">Wildfire revision</a></li></ol>
+  </div>
+</div></section>
+
+<section class="photos dark" id="photos" aria-labelledby="photos-title">
+  <img class="hero-shot" src="img/photo/pch-dusk.jpg" alt="Long exposure at dusk from a coastal bluff: Pacific Coast Highway traffic streaks in red and white along the beach below dark mountains and an orange horizon." width="1800" height="1200" loading="lazy">
+  <div class="wrap">
+    <div class="sec-head" style="margin:0"><h3 id="photos-title">Where the light trails come from</h3><p class="lead">Mostly long exposures around Los Angeles, where I like letting traffic draw the lines. Above: Pacific Coast Highway at dusk.</p></div>
+    <div class="photo-row">
+      <figure><img src="img/photo/bench-exposure.jpg" alt="A translucent figure seated on a concrete bench on a bluff at twilight, looking out over the ocean under a crescent moon." width="1800" height="1200" loading="lazy"><figcaption>Bench at twilight, multiple exposure.</figcaption></figure>
+      <figure><img src="img/photo/aero-theatre.jpg" alt="The Aero Theatre's neon marquee advertising Kurosawa's Throne of Blood at night, with red and white car light trails in the street." width="1800" height="1391" loading="lazy"><figcaption>Aero Theatre, Santa Monica.</figcaption></figure>
     </div>
-  <div class="bom">
-      <div class="bom-head"><b>ASSY: C. WEINHOUSE</b><span class="label">Rev 2026 · Qty 1</span></div>
-      <div class="tablewrap" style="border:0">
-        <table>
-          <thead><tr><th>Item</th><th>Part</th><th>Description</th><th>Env.</th></tr></thead>
+  </div>
+</section>
+
+<section class="sec" id="beyond" aria-labelledby="bom-title" style="padding-bottom:0"><div class="wrap">
+  <div class="sec-head"><h3 id="bom-title">Bill of materials</h3><p class="lead">Every assembly has a parts list. Here’s mine.</p></div>
+  <div class="tablewrap bom"><table>
+          <thead><tr><th>Item</th><th>Part</th><th>Description</th><th>Where</th></tr></thead>
           <tbody>
             <tr><td>001</td><td>Chalk bag</td><td>Bouldering. Every problem is a design review with gravity.</td><td>Indoor</td></tr>
             <tr><td>002</td><td>Surfboard, skis</td><td>Surfing in the summer, skiing in the winter. Both are fluid dynamics you can feel.</td><td>Ocean / alpine</td></tr>
             <tr><td>003</td><td>Backpack, 1 ea.</td><td>Backpacking, especially in the national parks.</td><td>Backcountry</td></tr>
-            <tr><td>004</td><td>Camera, tripod</td><td>Long exposures and night photography. Samples below.</td><td>After dark</td></tr>
+            <tr><td>004</td><td>Camera, tripod</td><td>Long exposures and night photography. Samples above.</td><td>After dark</td></tr>
             <tr><td>005</td><td>Glove, racquet, barbell</td><td>Baseball, tennis, and lifting, plus any new sport a friend will teach me.</td><td>Field / gym</td></tr>
             <tr><td>006</td><td>LEGO bricks, qty ∞</td><td>Still the fastest way to test an idea. Robotics is the grown-up version.</td><td>Desk</td></tr>
             <tr><td>007</td><td>Classic rock</td><td>Loud enough to CAD to.</td><td>Studio</td></tr>
@@ -1314,80 +564,64 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
             <tr><td>009</td><td>Kitchen</td><td>Cooking. Recipes are procedures; tasting is testing.</td><td>Kitchen</td></tr>
             <tr><td>010</td><td>Fire-science reading</td><td>Yes, the wildfire paper also counts as a hobby.</td><td>Everywhere</td></tr>
           </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="sub-sec">
-    <div class="sec-head"><span class="label">Through the lens</span><h3 class="d-md">Photographs</h3><p class="lede">Mostly long exposures around Los Angeles, where I like letting traffic draw the lines.</p></div>
-  <div class="photos">
-      <figure class="ph-wide"><img src="img/photo/pch-dusk.jpg" alt="Long exposure at dusk from a coastal bluff: Pacific Coast Highway traffic streaks in red and white along the beach below dark mountains and an orange horizon." width="1800" height="1200" loading="lazy"><figcaption>Pacific Coast Highway at dusk, long exposure.</figcaption></figure>
-      <figure><img src="img/photo/bench-exposure.jpg" alt="A translucent figure seated on a concrete bench on a bluff at twilight, looking out over the ocean under a crescent moon." width="1800" height="1200" loading="lazy"><figcaption>Bench at twilight, multiple exposure.</figcaption></figure>
-      <figure><img src="img/photo/aero-theatre.jpg" alt="The Aero Theatre's neon marquee advertising Kurosawa's Throne of Blood at night, with red and white car light trails in the street." width="1800" height="1391" loading="lazy"><figcaption>Aero Theatre, Santa Monica.</figcaption></figure>
-    </div>
-  </div>
-</section>
+        </table></div>
+</div></section>
 
-<section class="sec" id="experience" aria-labelledby="experience-title">
-  <div class="dim"><span><b>06</b> · Experience</span><span class="line" aria-hidden="true"></span><span>Revision history</span></div>
-  <div class="sec-head" style="grid-template-columns:1fr auto;align-items:end"><h2 class="d-lg" id="experience-title">Experience</h2><a class="btn primary" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></div>
-  <div class="timeline">
-    <div class="entry">
-      <div class="when"><span class="label">Education</span><span class="mono num" style="font-size:.85rem">Expected May 2030</span></div>
-      <div class="what"><h3 class="d-sm">Duke University, Pratt School of Engineering</h3><span class="org">Intended B.S.E. Electrical and Computer Engineering · Concentration in Machine Learning · Intended second major in Computer Science · Durham, NC</span><p style="color:var(--ink-2)">First-year coursework includes EGR 101L (engineering design), EGR 105L, MATH 111L, and CHEM 101DL. Current team projects: a gait-analysis tracker (EGR 105L) and an outdoor IV pole for Duke University Hospital patients (EGR 101L). <a href="#duke-projects" style="color:var(--accent);font:500 .8rem var(--mono)">Details →</a></p></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Co-founder</span><span class="mono num" style="font-size:.85rem">Sep 2025 – present</span></div>
-      <div class="what"><h3 class="d-sm">CE Bioengineering LLC</h3><span class="org">Co-Inventor and Co-Founder · Santa Monica, CA</span><p style="color:var(--ink-2)">Designed the CRAM, an automated cryoprecipitate resuspension device piloted at the UCLA Blood &amp; Platelet Center. It automates about 8 hours a week of manual resuspension across about 50 daily resuspensions, with a consistent 105-second cycle. Provisional patent filed; selected for AABB 2026.</p><a class="mono" href="#cram" style="color:var(--accent);font-size:.8rem">Case study →</a></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Research</span><span class="mono num" style="font-size:.85rem">Sep 2025 – present</span></div>
-      <div class="what"><h3 class="d-sm">Pacific Palisades Fire spread model</h3><span class="org">First author, with Jameson Augustin · Python, GeoPandas, NumPy, Matplotlib</span><p style="color:var(--ink-2)">Built a cellular-automaton model of the 23,448-acre fire from four open datasets (F1 0.711, 86% recall, 1.22 s per run). arXiv preprint; currently under peer review at <i>Fire Technology</i>.</p><a class="mono" href="#wildfire" style="color:var(--accent);font-size:.8rem">Case study →</a></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Internship</span><span class="mono num" style="font-size:.85rem">Jun – Aug 2025</span></div>
-      <div class="what"><h3 class="d-sm">Applied Companies</h3><span class="org">Engineering Intern · Santa Clarita, CA</span><p style="color:var(--ink-2)">Delivered 7 military-grade climate-control units in 8 weeks and caught 14 design errors before rework; simplified 52 SolidWorks models for defense programs; completed 6 engineering changes across 90+ drawings for production release.</p><a class="mono" href="#applied" style="color:var(--accent);font-size:.8rem">Details →</a></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Robotics</span><span class="mono num" style="font-size:.85rem">Oct 2022 – May 2026</span></div>
-      <div class="what"><h3 class="d-sm">Crossroads FTC Robotics Team 19198</h3><span class="org">Lead Engineer</span><p style="color:var(--ink-2)">Led a 15-student mechanical design team to engineer two robots; 3rd place at FTC SoCal Regionals.</p><a class="mono" href="#robotics" style="color:var(--accent);font-size:.8rem">Robot photos →</a></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Robotics</span><span class="mono num" style="font-size:.85rem">Oct 2023 – May 2026</span></div>
-      <div class="what"><h3 class="d-sm">Independent VEX Robotics Team 54545X</h3><span class="org">Co-Founder and Leader</span><p style="color:var(--ink-2)">Co-founded an independent team and directed robot design; won the 2024 VEX Robotics Judges Award.</p></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Invention</span><span class="mono num" style="font-size:.85rem">Oct 2023 – Apr 2026</span></div>
-      <div class="what"><h3 class="d-sm">Lemelson-MIT InvenTeam</h3><span class="org">Founder and Leader</span><p style="color:var(--ink-2)">Led design of a debris-clearing device for protected bike lanes too narrow for street sweepers, then partnered with LA city officials to deploy it, clearing 4 miles of lanes.</p><a class="mono" href="#sweeper" style="color:var(--accent);font-size:.8rem">Details →</a></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Leadership</span><span class="mono num" style="font-size:.85rem">Aug 2024 – May 2026</span></div>
-      <div class="what"><h3 class="d-sm">Mathematics Scholars’ Initiative</h3><span class="org">Founder and Outreach Lead · Los Angeles</span><p style="color:var(--ink-2)">Managed 13 volunteers delivering weekly math tutoring to 20+ underprivileged students ages 7 to 18.</p></div>
-    </div>
-    <div class="entry">
-      <div class="when"><span class="label">Service</span><span class="mono num" style="font-size:.85rem">Aug 2022 – May 2026</span></div>
-      <div class="what"><h3 class="d-sm">Kehillat Israel Jewish Teen Philanthropy Group</h3><span class="org">Fundraising Lead · Los Angeles</span><p style="color:var(--ink-2)">Led fundraising of $70,000 for local charities through phone-a-thons and community events.</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="experience" aria-labelledby="experience-title"><div class="wrap">
+  <div class="sec-head between"><h2 id="experience-title">Experience</h2><a class="btn" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
 
-<section class="sec rv" id="skills" aria-labelledby="skills-title">
-  <div class="dim"><span><b>07</b> · Skills</span><span class="line" aria-hidden="true"></span><span>Toolkit</span></div>
-  <div class="sec-head"><h2 class="d-lg" id="skills-title">Skills &amp; tools</h2><p class="lede">What I use across devices, mechanisms, models, and software.</p></div>
-  <div class="skills">
-      <div><span class="label">Biomedical &amp; research</span><ul class="tags"><li>Biomedical device design</li><li>Workflow analysis</li><li>Research design</li><li>QC study design</li><li>Technical writing</li></ul></div>
-      <div><span class="label">Mechanical &amp; design</span><ul class="tags"><li>SolidWorks</li><li>Fusion 360</li><li>Technical drawing</li><li>Fabrication planning</li><li>Circuit design</li><li>Arduino</li></ul></div>
-      <div><span class="label">Software &amp; computational</span><ul class="tags"><li>Python</li><li>Java</li><li>C / C++</li><li>NumPy · pandas</li><li>GeoPandas · Matplotlib</li><li>Git</li><li>Google Cloud Platform</li></ul></div>
-      <div><span class="label">Web &amp; real-time apps</span><ul class="tags"><li>JavaScript</li><li>React</li><li>HTML · CSS · Tailwind</li><li>FastAPI</li><li>PostgreSQL · SQL</li><li>REST APIs</li><li>WebSockets</li><li>Render deployment</li></ul></div>
+    <div class="entry">
+      <div class="when"><b>Education</b>Expected May 2030</div>
+      <div class="what"><h3>Duke University, Pratt School of Engineering</h3><span class="org">Intended B.S.E. Electrical and Computer Engineering, Concentration in Machine Learning, Intended second major in Computer Science, Durham, NC</span><p>GPA 4.0. First-year coursework includes EGR 101L (engineering design), EGR 105L (Python programming), MATH 111L, and CHEM 101DL. Team projects: an <a href="#iv-pole">outdoor IV pole</a> for Duke University Hospital patients (EGR 101L) and a <a href="#gait">gait-analysis tracker</a> (EGR 105L).</p></div>
     </div>
-</section>
+    <div class="entry">
+      <div class="when"><b>Co-founder</b>Sep 2025 – present</div>
+      <div class="what"><h3>CE Bioengineering LLC</h3><span class="org">Co-Inventor and Co-Founder, Santa Monica, CA</span><p>Designed the CRAM, an automated cryoprecipitate resuspension device piloted at the UCLA Blood &amp; Platelet Center. It automates about 8 hours a week of manual resuspension across about 50 daily resuspensions, with a consistent 105-second cycle. Provisional patent filed; presented at the 2026 AABB Annual Meeting.</p><a href="#cram">Read the case file</a></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Research</b>Sep 2025 – present</div>
+      <div class="what"><h3>Pacific Palisades Fire spread model</h3><span class="org">First author, with Jameson Augustin, Python, GeoPandas, NumPy, Matplotlib</span><p>Built a cellular-automaton model of the 23,448-acre fire from four open datasets (F1 0.711, 86% recall, 1.22 s per run). arXiv preprint; currently under peer review at <i>Fire Technology</i>.</p><a href="#wildfire">Read the case file</a></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Internship</b>Jun – Aug 2025</div>
+      <div class="what"><h3>Applied Companies</h3><span class="org">Engineering Intern, Santa Clarita, CA</span><p>Delivered 7 military-grade climate-control units in 8 weeks and caught 14 design errors before rework; simplified 52 SolidWorks models for defense programs; completed 6 engineering changes across 90+ drawings for production release.</p><a href="#applied">Read the case file</a></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Robotics</b>Oct 2022 – May 2026</div>
+      <div class="what"><h3>Crossroads FTC Robotics Team 19198</h3><span class="org">Lead Engineer</span><p>Led a 15-student mechanical design team to engineer two robots; 3rd place at FTC SoCal Regionals and 23rd of 5,264 teams in autonomous scoring.</p><a href="#robotics">See the robots</a></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Robotics</b>Oct 2023 – May 2026</div>
+      <div class="what"><h3>Independent VEX Robotics Team 54545X</h3><span class="org">Co-Founder and Leader</span><p>Co-founded an independent team and directed robot design; won the 2024 VEX Robotics Judges Award.</p></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Invention</b>Oct 2023 – Apr 2026</div>
+      <div class="what"><h3>Lemelson-MIT InvenTeam</h3><span class="org">Founder and Leader</span><p>Led design of a debris-clearing device for protected bike lanes too narrow for street sweepers, then partnered with LA city officials to deploy it, clearing 4 miles of lanes.</p><a href="#sweeper">Read the case file</a></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Leadership</b>Aug 2024 – May 2026</div>
+      <div class="what"><h3>Mathematics Scholars’ Initiative</h3><span class="org">Founder and Outreach Lead, Los Angeles</span><p>Managed 13 volunteers delivering weekly math tutoring to 20+ underprivileged students ages 7 to 18.</p></div>
+    </div>
+    <div class="entry">
+      <div class="when"><b>Service</b>Aug 2022 – May 2026</div>
+      <div class="what"><h3>Kehillat Israel Jewish Teen Philanthropy Group</h3><span class="org">Fundraising Lead, Los Angeles</span><p>Led fundraising of $70,000 for local charities through phone-a-thons and community events.</p></div>
+    </div>
+      <div class="entry">
+      <div class="when"><b>Education</b>Aug 2022 – May 2026</div>
+      <div class="what"><h3>Crossroads School for Arts and Sciences</h3><span class="org">High school diploma, Santa Monica, CA</span><p>GPA 4.0.</p></div>
+    </div>
+</div></section>
 
-<section class="sec rv" id="contact" aria-labelledby="contact-title">
-  <div class="dim"><span><b>08</b> · Contact</span><span class="line" aria-hidden="true"></span><span>Title block</span></div>
-  <div class="tblock">
-    <div class="big"><span>Project</span><h2 class="d-lg" id="contact-title">Let’s build something.</h2>
-      <p style="color:var(--ink-2)">Email is the best way to reach me. Good reasons to write:</p>
-      <ul class="reasons">
+<section class="sec" id="skills" aria-labelledby="skills-title" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2 id="skills-title">Skills and tools</h2><p class="lead">What I use across devices, mechanisms, models, and software.</p></div>
+  <div class="skills"><div><h3>Biomedical and research</h3><ul><li>Biomedical device design</li><li>Workflow analysis</li><li>Research design</li><li>QC study design</li><li>Technical writing</li></ul></div><div><h3>Mechanical and design</h3><ul><li>SolidWorks</li><li>Fusion 360</li><li>Technical drawing</li><li>Fabrication planning</li></ul></div><div><h3>Electronics and fabrication</h3><ul><li>Circuit design</li><li>Altium</li><li>Arduino and Arduino IDE</li><li>Microcontroller programming</li><li>Soldering</li><li>Machining</li></ul></div><div><h3>Software and computational</h3><ul><li>Python</li><li>Java</li><li>C / C++</li><li>NumPy, pandas</li><li>GeoPandas, Matplotlib</li><li>Git, VS Code</li><li>Google Cloud Platform</li></ul></div><div><h3>Web and real-time apps</h3><ul><li>JavaScript</li><li>React</li><li>HTML, CSS, Tailwind</li><li>FastAPI</li><li>PostgreSQL, SQL</li><li>REST APIs</li><li>WebSockets</li><li>Render deployment</li></ul></div></div>
+</div></section>
+
+<section class="sec dark" id="contact" aria-labelledby="contact-title"><div class="wrap contact">
+  <div>
+    <h2 id="contact-title">Let’s build something.</h2>
+    <p class="lead">Open to engineering internships, research positions, and part-time or remote roles at startups. Email is the best way to reach me. Good reasons to write:</p>
+    <ul class="reasons">
         <li>Research positions in biomedical or computational engineering</li>
         <li>Biomedical and medical-device internships</li>
         <li>Mechanical and aerospace engineering internships</li>
@@ -1396,355 +630,20 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
         <li>Medical-device collaborations, especially in blood banking</li>
         <li>An engineering problem you want a second opinion on</li>
       </ul>
-      <div class="btns"><a class="btn primary" href="mailto:connor.weinhouse@duke.edu">Email me</a><a class="btn" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div></div>
-    <div class="c2"><span>Drawn by</span><b>Connor Weinhouse</b></div>
-    <div class="c2"><span>Email</span><b><a href="mailto:connor.weinhouse@duke.edu" id="c-email">connor.weinhouse@duke.edu</a></b><button class="copy" type="button" data-copy="connor.weinhouse@duke.edu" data-target="c-email">Copy</button></div>
-    <div class="c2"><span>Phone</span><b><a href="tel:+14245424109" id="c-phone">(424) 542-4109</a></b><button class="copy" type="button" data-copy="(424) 542-4109" data-target="c-phone">Copy</button></div>
-    <div class="c2"><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">connor-weinhouse ↗</a></b></div>
-    <div class="c2"><span>Based</span><b>Durham, NC · Santa Monica, CA</b></div>
-    <div class="foot"><span>Sheet 08 of 08</span><span>Rev F · Dec 2026</span><span>Scale 1:1</span></div>
+    <div class="btns"><a class="btn primary" href="mailto:connor.weinhouse@duke.edu">Email me</a><a class="btn" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
   </div>
-</section>
+  <dl class="facts">
+    <dt>Email</dt><dd><a href="mailto:connor.weinhouse@duke.edu">connor.weinhouse@duke.edu</a><button class="copy" type="button" data-copy="connor.weinhouse@duke.edu" aria-label="Copy email address">Copy</button></dd>
+    <dt>Phone</dt><dd><a href="tel:+14245424109">(424) 542-4109</a><button class="copy" type="button" data-copy="(424) 542-4109" aria-label="Copy phone number">Copy</button></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">connor-weinhouse</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/connorweinhouse-code" target="_blank" rel="noopener">connorweinhouse-code</a></dd>
+    <dt>Based</dt><dd>Durham, NC and Santa Monica, CA</dd>
+  </dl>
+</div></section>
 
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <span>Connor Weinhouse · Duke ECE ’30 · Durham, NC</span>
-    <span><a href="mailto:connor.weinhouse@duke.edu">connor.weinhouse@duke.edu</a> · <a href="https://www.linkedin.com/in/connor-weinhouse/" target="_blank" rel="noopener">LinkedIn</a> · <a href="#intro">Back to top ↑</a></span>
-    <span>Rev F · Dec 2026</span>
-  </div>
-</footer>
-
-<script>
-(function(){
-  "use strict";
-  if(!document.documentElement.lang) document.documentElement.lang="en";
-
-  /* ---------- light / dark toggle (light is the default) ---------- */
-  var root=document.documentElement, tbtn=document.getElementById("theme-btn");
-  function readTheme(){ try{ return localStorage.getItem("cw-theme"); }catch(e){ return null; } }
-  function applyTheme(t, animate){
-    if(animate && !reduce){ root.classList.add("theme-anim"); setTimeout(function(){ root.classList.remove("theme-anim"); },400); }
-    root.setAttribute("data-theme",t);
-    var next = t==="dark" ? "light" : "dark";
-    tbtn.querySelector(".tb-txt").textContent = next==="dark" ? "Dark mode" : "Light mode";
-    tbtn.setAttribute("aria-label","Switch to "+next+" mode");
-    tbtn.setAttribute("title","Switch to "+next+" mode");
-  }
-  applyTheme(readTheme()==="dark" ? "dark" : "light", false);
-  tbtn.addEventListener("click",function(){
-    var t = root.getAttribute("data-theme")==="dark" ? "light" : "dark";
-    applyTheme(t, true);
-    try{ localStorage.setItem("cw-theme",t); }catch(e){}
-  });
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var smooth = reduce ? "auto" : "smooth";
-
-  /* =====================================================
-     DATA — fields and projects (edit here)
-     image: {src, alt, objectPosition, objectPositionMobile, fit:"contain"|"cover", bg:"stage"|"white"}
-     ===================================================== */
-  var FIELDS = {
-    bio:{name:"Biomedical devices"}, mech:{name:"Mechanical"}, robo:{name:"Robotics"},
-    comp:{name:"Computational"}, aero:{name:"Aerospace"}, soft:{name:"Software"}, lead:{name:"Leadership"}
-  };
-  var PROJECTS = [
-    {id:"cram", no:"01", major:true, title:"Automated cryoprecipitate resuspension (CRAM)", years:"2025 –", fields:["bio","mech"],
-     role:"Co-founder, co-inventor, owner · CE Bioengineering", tools:"CAD, rack-and-pinion drive, motorized roller, QC study",
-     result:"<b>~8 hrs/wk</b> saved · 105 s cycle · 5/5 QC", summary:"A motorized roller that replaces manual blood-bag massaging in cryo production. Piloted at the UCLA Blood & Platelet Center; provisional patent filed; selected for AABB 2026.",
-     image:{src:"img/cram-front-cutaway.jpg", alt:"CRAM front section render showing the roller assembly inside the bag channel.", fit:"contain", bg:"stage"}},
-    {id:"wildfire", no:"02", title:"Palisades Fire spread model", years:"2025 –", fields:["comp"],
-     role:"First author, with co-author Jameson Augustin", tools:"Python, GeoPandas, NumPy, Sentinel-2, ERA5, Copernicus DEM, VIIRS",
-     result:"<b>F1 0.711</b> · 86% recall · 1.22 s/run", summary:"A cellular automaton that reproduces the fire's final burn scar from vegetation, wind, and slope. arXiv preprint; currently under peer review at Fire Technology.",
-     image:{src:"img/wf-comparison.png", alt:"Observed versus predicted burn maps of the Palisades Fire.", fit:"contain", bg:"white"}},
-    {id:"applied", no:"03", title:"Applied Companies internship", years:"2025", fields:["mech","aero"],
-     role:"Engineering intern (aerospace / mechanical)", tools:"SolidWorks, ECNs, fabrication lists, model simplification",
-     result:"<b>14</b> design errors caught · 90+ drawings", summary:"Fabrication documentation, model cleanup, and engineering changes for military climate-control units across four defense programs.",
-     tile:{big:"90+", unit:"drawings", rows:[["Units delivered","7 in 8 wks"],["Design errors caught","14"],["Models simplified","52"],["Change notices","6"]]}},
-    {id:"sweeper", no:"04", title:"Autonomous bike-lane sweeper", years:"2023 – 26", fields:["mech","robo","lead"],
-     role:"Founder and leader · Lemelson-MIT InvenTeam", tools:"Concept design, sensor selection, patent search, trade study",
-     result:"<b>4 miles</b> of lanes cleared with LA officials", summary:"A debris-clearing device for protected bike lanes too narrow for street sweepers, designed by a 13-student team and deployed with LA city officials.",
-     image:{src:"img/sweeper-concept.jpg", alt:"Concept render of the sweeper robot with two front brushes.", objectPosition:"50% 52%", fit:"cover", bg:"stage"}},
-    {id:"robotics", no:"05", title:"FTC & VEX robotics", years:"2022 – 26", fields:["robo","mech","lead"],
-     role:"Lead engineer, FTC 19198 · Co-founder, VEX 54545X", tools:"Mechanism design, CAD, 3D-printed parts, integration",
-     result:"<b>3rd</b> SoCal Regionals · 2024 VEX Judges Award", summary:"Led a 15-student mechanical design team through two robots, and co-founded an independent VEX team.",
-     image:{src:"img/ftc-robot-front.jpg", alt:"FTC Team 19198 robot with a 3D-printed intake and Limelight camera.", objectPosition:"50% 45%", objectPositionMobile:"50% 50%", fit:"cover", bg:"stage"}},
-    {id:"pos", no:"06", title:"Real-time restaurant POS", years:"2026", fields:["soft"],
-     role:"Solo build · engineering take-home", tools:"React, Tailwind, FastAPI, PostgreSQL, WebSockets, Render",
-     result:"<b>Live</b> sync · offline-safe · ~10-day build", summary:"A phone app for servers and a live kitchen display that stay in sync. Orders and status changes reach every screen instantly, and orders survive dropped Wi-Fi.",
-     image:{src:"img/pos-kitchen-phone.jpg", alt:"Kitchen display showing table T3 ready for pickup with a highlighted nut allergy note.", objectPosition:"0% 100%", fit:"cover", bg:"stage"}},
-    {id:"experience", no:"07", title:"Mathematics Scholars’ Initiative", years:"2024 – 26", fields:["lead"],
-     role:"Founder and outreach lead", tools:"Recruiting, scheduling, curriculum support",
-     result:"<b>13</b> volunteer tutors · 20+ students", summary:"Weekly math tutoring for underprivileged students ages 7 to 18. Listed under Experience.",
-     tile:{big:"13", unit:"tutors", rows:[["Students","20+"],["Ages","7–18"],["Cadence","Weekly"]]}}
-  ];
-  var LEGACY = {home:"intro", top:"intro", projects:"work", resume:"experience"};   // old multi-page hashes
-
-  function sym(k){ return '<svg class="sym" aria-hidden="true"><use href="#g-'+k+'"/></svg>'; }
-  function byId(id){ return PROJECTS.filter(function(p){ return p.id===id; })[0]; }
-  function tileHTML(t){ return '<div class="tile"><div class="big">'+t.big+'<small>'+t.unit+'</small></div><div class="rows">'+t.rows.map(function(r){return '<span>'+r[0]+'<b>'+r[1]+'</b></span>';}).join("")+'</div></div>'; }
-  function imgStyle(im){ return '--op:'+(im.objectPosition||"50% 50%")+';--op-m:'+(im.objectPositionMobile||im.objectPosition||"50% 50%"); }
-
-  /* =====================================================
-     COMPONENT — project register + viewer
-     ===================================================== */
-  function recHTML(p){
-    var th = p.image
-      ? '<span class="mthumb'+(p.image.fit==="contain"?' fit':'')+'" aria-hidden="true"><img src="'+p.image.src+'" alt="" loading="lazy" style="'+imgStyle(p.image)+'"></span>'
-      : '<span class="mthumb" aria-hidden="true">'+tileHTML(p.tile)+'</span>';
-    return '<li><a class="rec'+(p.major?' major':'')+'" href="#'+p.id+'" data-id="'+p.id+'">'+
-      '<span class="no">'+p.no+'</span>'+
-      '<span class="t"><b>'+p.title+(p.major?'<span class="flag">LARGEST</span>':'')+'</b>'+
-      '<span class="meta"><span class="syms" aria-hidden="true">'+p.fields.map(sym).join("")+'</span><span class="sr">Fields: '+p.fields.map(function(k){return FIELDS[k].name;}).join(", ")+'.</span><span class="r">'+p.result+'</span></span></span>'+
-      '<span class="yr">'+p.years+'</span>'+th+'</a></li>';
-  }
-  function Register(host){
-    host.innerHTML =
-      '<div><div class="reg-head" aria-hidden="true"><span>No.</span><span>Record · fields · result</span><span>Year</span></div><ul class="register"></ul></div>'+
-      '<aside class="viewer" aria-label="Project preview"><div class="vw-screen"><div class="vw-bar"><span class="vw-no"></span><span class="vw-xy">X 000 · Y 000</span></div><div class="vw-media"></div><div class="xh"></div></div>'+
-      '<div class="vw-info"><span class="label vw-fields"></span><h3></h3><p></p><dl class="vw-spec"><dt>Role</dt><dd class="vw-role"></dd><dt>Tools</dt><dd class="vw-tools"></dd><dt>Result</dt><dd class="vw-result"></dd></dl><a class="vw-go" href="#">Open case file →</a></div></aside>';
-    var list=host.querySelector(".register"), viewer=host.querySelector(".viewer"), screen=host.querySelector(".vw-screen");
-    function show(p){
-      list.querySelectorAll(".rec").forEach(function(r){ r.classList.toggle("on", r.dataset.id===p.id); });
-      screen.classList.toggle("white", !!(p.image && p.image.bg==="white"));
-      screen.classList.toggle("tiled", !p.image);
-      viewer.querySelector(".vw-media").innerHTML = p.image
-        ? '<img src="'+p.image.src+'" alt="'+p.image.alt+'" class="'+(p.image.fit==="contain"?'fit':'')+'" style="'+imgStyle(p.image)+'">'
-        : tileHTML(p.tile);
-      viewer.querySelector(".vw-no").textContent="Record "+p.no;
-      viewer.querySelector(".vw-fields").textContent=p.fields.map(function(k){return FIELDS[k].name;}).join(" · ");
-      viewer.querySelector("h3").textContent=p.title;
-      viewer.querySelector("p").textContent=p.summary;
-      viewer.querySelector(".vw-role").textContent=p.role;
-      viewer.querySelector(".vw-tools").textContent=p.tools;
-      viewer.querySelector(".vw-result").textContent=p.result.replace(/<\/?b>/g,"");
-      var go=viewer.querySelector(".vw-go"); go.href="#"+p.id; go.textContent = p.id==="experience" ? "See experience →" : "Open case file →";
-    }
-    function render(filter){
-      var items=PROJECTS.filter(function(p){ return filter==="all" || p.fields.indexOf(filter)>-1; });
-      list.innerHTML=items.map(recHTML).join("");
-      list.querySelectorAll(".rec").forEach(function(a){
-        var p=byId(a.dataset.id);
-        a.addEventListener("mouseenter",function(){ show(p); });
-        a.addEventListener("focus",function(){ show(p); });
-      });
-      if(items.length) show(items[0]);
-    }
-    var xy=viewer.querySelector(".vw-xy");
-    screen.addEventListener("mousemove",function(e){
-      var r=screen.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-      screen.style.setProperty("--mx",(x*100)+"%"); screen.style.setProperty("--my",(y*100)+"%");
-      if(!reduce){ screen.style.setProperty("--px",(x-.5).toFixed(3)); screen.style.setProperty("--py",(y-.5).toFixed(3)); }
-      xy.textContent="X "+String(Math.round(x*1000)).padStart(3,"0")+" · Y "+String(Math.round(y*1000)).padStart(3,"0");
-    });
-    screen.addEventListener("mouseleave",function(){ screen.style.setProperty("--px",0); screen.style.setProperty("--py",0); });
-    return {render:render};
-  }
-  var register = Register(document.querySelector('[data-register="work"]'));
-
-  /* ---------- filters ---------- */
-  var filters=document.getElementById("filters"), FILTER_KEYS=["all","bio","mech","robo","comp","soft","aero","lead"];
-  function setFilter(k){
-    register.render(k);
-    Array.prototype.forEach.call(filters.children,function(b){ b.setAttribute("aria-pressed", b.dataset.f===k ? "true":"false"); });
-  }
-  FILTER_KEYS.forEach(function(k){
-    var n = k==="all" ? PROJECTS.length : PROJECTS.filter(function(p){return p.fields.indexOf(k)>-1;}).length;
-    var b=document.createElement("button"); b.type="button"; b.dataset.f=k;
-    b.innerHTML=(k==="all"?"":sym(k))+(k==="all"?"All fields":FIELDS[k].name)+' <em>'+n+'</em>';
-    b.addEventListener("click",function(){ setFilter(k); });
-    filters.appendChild(b);
-  });
-  setFilter("all");
-
-  /* ---------- case-file thumbnails from the same data ---------- */
-  document.querySelectorAll("[data-thumb]").forEach(function(f){
-    var p=byId(f.dataset.thumb); if(!p) return;
-    if(p.image){ f.classList.toggle("fit",p.image.fit==="contain"); f.innerHTML='<img src="'+p.image.src+'" alt="'+p.image.alt+'" loading="lazy" style="'+imgStyle(p.image)+'">'; }
-    else f.innerHTML=tileHTML(p.tile);
-  });
-
-  /* =====================================================
-     COMPONENT — case-file disclosure panels
-     ===================================================== */
-  function setOpen(item, open){
-    var btn=item.querySelector(".cf-toggle"), inner=item.querySelector(".cf-inner");
-    item.classList.toggle("open",open);
-    btn.setAttribute("aria-expanded",open?"true":"false");
-    btn.querySelector(".cf-lbl").textContent = open ? "Close case file" : "Open full case file";
-    if(open){ inner.removeAttribute("inert"); armReveal(inner); armCounters(inner); }
-    else { inner.setAttribute("inert",""); inner.querySelectorAll("video").forEach(function(v){ v.pause(); }); }
-  }
-  document.querySelectorAll(".cf-item").forEach(function(item){
-    item.querySelector(".cf-toggle").addEventListener("click",function(){
-      var open=!item.classList.contains("open");
-      setOpen(item,open);
-      if(!open && item.getBoundingClientRect().top<0) item.scrollIntoView({behavior:smooth,block:"start"});
-    });
-  });
-
-  /* =====================================================
-     IN-PAGE NAVIGATION — smooth scroll, focus, history
-     ===================================================== */
-  function resolveTarget(hash){
-    var id=decodeURIComponent((hash||"").replace(/^#/,"")), filter=null;
-    if(!id) return null;
-    if(id.indexOf("work-")===0){ filter=id.slice(5); id="work"; }
-    if(LEGACY[id]) id=LEGACY[id];
-    var el=document.getElementById(id);
-    return el ? {el:el,id:id,filter:filter} : null;
-  }
-  function goTo(hash, opts){
-    opts=opts||{};
-    var t=resolveTarget(hash); if(!t) return false;
-    if(t.filter && FILTER_KEYS.indexOf(t.filter)>-1) setFilter(t.filter);
-    var item=t.el.closest(".cf-item");
-    if(item && t.el!==item && !item.classList.contains("open")) setOpen(item,true);   // deep link inside a case file
-    closeMenu();
-    var behavior = opts.instant ? "auto" : smooth;
-    // wait a frame so an opening panel has its final height before measuring
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      t.el.scrollIntoView({behavior:behavior,block:"start"});
-      settle(t.el);
-      if(!t.el.hasAttribute("tabindex")) t.el.setAttribute("tabindex","-1");
-      t.el.focus({preventScroll:true});
-    }); });
-    if(opts.push && location.hash!=="#"+t.id) history.pushState(null,"","#"+t.id);
-    return true;
-  }
-  // Content above the target (lazy images, fonts) can shift during a smooth scroll.
-  // When the scroll finishes, re-align once, unless the visitor has taken over scrolling.
-  var settleTimer=null, userScrolled=false, settleEl=null;
-  ["wheel","touchstart","keydown"].forEach(function(ev){ window.addEventListener(ev,function(){ userScrolled=true; },{passive:true}); });
-  function fixSettle(){
-    clearTimeout(settleTimer);
-    var el=settleEl; settleEl=null;
-    if(!el || userScrolled) return;
-    var smt=parseFloat(getComputedStyle(el).scrollMarginTop)||0, off=el.getBoundingClientRect().top-smt;
-    var room=document.documentElement.scrollHeight-window.innerHeight-window.scrollY;   // can't scroll past the end
-    if(off>0) off=Math.min(off,room);
-    if(Math.abs(off)>6) window.scrollBy({top:off,behavior:"auto"});
-  }
-  if("onscrollend" in window) window.addEventListener("scrollend",function(){ if(settleEl) fixSettle(); });
-  function settle(el){
-    userScrolled=false; settleEl=el; clearTimeout(settleTimer);
-    settleTimer=setTimeout(fixSettle, reduce?60:1200);   // also covers "no scroll needed" (no scrollend fires)
-  }
-  document.addEventListener("click",function(e){
-    var a=e.target.closest('a[href^="#"]');
-    if(!a || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var h=a.getAttribute("href"); if(h.length<2) return;
-    if(goTo(h,{push:true})) e.preventDefault();
-  });
-  window.addEventListener("popstate",function(){ if(!goTo(location.hash)) window.scrollTo({top:0,behavior:smooth}); });
-
-  /* =====================================================
-     SCROLL-SPY — active section in the side panel
-     ===================================================== */
-  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.sheets > li > a'));
-  var subLinks=Array.prototype.slice.call(document.querySelectorAll('.sub a'));
-  var sections=navLinks.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
-  var caseItems=subLinks.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
-  var where=document.getElementById("where"), sheetNo=document.getElementById("sheet-no");
-  var current=-1, currentSub=-1;
-  function lineY(){ return Math.min(window.innerHeight*0.32, 260); }
-  function spy(){
-    var y=lineY(), idx=0, sub=-1;
-    sections.forEach(function(s,i){ if(s.getBoundingClientRect().top<=y) idx=i; });
-    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) idx=sections.length-1;
-    if(sections[idx].id==="case-files") caseItems.forEach(function(c,i){ if(c.getBoundingClientRect().top<=y) sub=i; });
-    if(idx!==current){
-      navLinks.forEach(function(a,i){ if(i===idx) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
-      var a=navLinks[idx]; where.textContent=a.querySelector("span").textContent+" · "+a.textContent.replace(/^\d+/,"").trim();
-      sheetNo.textContent=a.querySelector("span").textContent;
-      current=idx;
-    }
-    if(sub!==currentSub){
-      subLinks.forEach(function(a,i){ if(i===sub) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
-      currentSub=sub;
-    }
-  }
-  // IntersectionObserver triggers the check when any section crosses the reading line; scroll handles fast jumps
-  if("IntersectionObserver" in window){
-    var spyIO=new IntersectionObserver(function(){ spy(); },{rootMargin:"-30% 0px -60% 0px"});
-    sections.concat(caseItems).forEach(function(s){ spyIO.observe(s); });
-  }
-
-  /* ---------- rail instruments ---------- */
-  var mark=document.getElementById("scroll-mark"), depth=document.getElementById("depth");
-  var ticking=false;
-  function onScroll(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){
-      var h=document.documentElement.scrollHeight-window.innerHeight, p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
-      mark.style.setProperty("--sp",p.toFixed(3)); depth.textContent=String(Math.round(p*100));
-      spy(); ticking=false;
-    });
-  }
-  window.addEventListener("scroll",onScroll,{passive:true});
-  window.addEventListener("resize",onScroll,{passive:true});
-
-
-  /* ---------- mobile / tablet menu ---------- */
-  var mb=document.getElementById("menu-btn"), nav=document.getElementById("main-nav");
-  function closeMenu(){ if(nav.classList.contains("open")){ nav.classList.remove("open"); mb.setAttribute("aria-expanded","false"); } }
-  mb.addEventListener("click",function(){ var o=!nav.classList.contains("open"); nav.classList.toggle("open",o); mb.setAttribute("aria-expanded",o?"true":"false"); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && nav.classList.contains("open")){ closeMenu(); mb.focus(); } });
-
-  /* =====================================================
-     MOTION — reveal, counters, trace, videos
-     ===================================================== */
-  var io=("IntersectionObserver" in window)&&!reduce ? new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("pre"); io.unobserve(e.target); } });
-  },{rootMargin:"0px 0px -10% 0px"}) : null;
-  function armReveal(root){
-    if(!io) return;
-    root.querySelectorAll(".rv, .cs, .entry, .lg-row, .readout, .cf-item").forEach(function(el){
-      el.classList.add("rv");
-      if(el.getBoundingClientRect().top>window.innerHeight*0.92){ el.classList.add("pre"); io.observe(el); }
-    });
-  }
-  var co=("IntersectionObserver" in window)&&!reduce ? new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var el=e.target, to=+el.dataset.count, pre=el.dataset.prefix||"", t0=null;
-      co.unobserve(el);
-      function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/900); el.textContent=pre+Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    });
-  },{threshold:.6}) : null;
-  function armCounters(root){ if(co) root.querySelectorAll("[data-count]").forEach(function(el){ if(!el.dataset.armed){ el.dataset.armed=1; co.observe(el); } }); }
-
-  var trace=document.getElementById("trace"), tp=document.getElementById("trace-path");
-  if(tp){ try{ trace.style.setProperty("--len",Math.ceil(tp.getTotalLength())); }catch(e){} }
-  if(trace){
-    if(reduce||!("IntersectionObserver" in window)) trace.classList.remove("pre");
-    else new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ trace.classList.remove("pre"); o.disconnect(); } }); },{threshold:.35}).observe(trace);
-  }
-  // videos play only while visible (and never with reduced motion)
-  if("IntersectionObserver" in window){
-    var vio=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
-      if(e.isIntersecting && !reduce){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else v.pause(); }); },{threshold:.4});
-    document.querySelectorAll("video").forEach(function(v){ v.removeAttribute("autoplay"); vio.observe(v); });
-  }
-
-  /* ---------- copy buttons ---------- */
-  document.querySelectorAll("button.copy[data-copy]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var txt=btn.dataset.copy, label=btn.textContent;
-      function done(){ btn.textContent="Copied"; setTimeout(function(){ btn.textContent=label; },1600); }
-      function fallback(){ var el=document.getElementById(btn.dataset.target); if(!el) return; var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected"; }
-      try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(e){ fallback(); }
-    });
-  });
-
-  /* ---------- boot ---------- */
-  armReveal(document); armCounters(document);
-  if(location.hash) goTo(location.hash,{instant:true});
-  onScroll();
-})();
-</script>
-
+<footer class="foot dark"><div class="wrap"><span>Connor Weinhouse, Duke ECE ’30</span><span>Rev G, December 2026</span><a href="#intro">Back to top</a></div></footer>
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
