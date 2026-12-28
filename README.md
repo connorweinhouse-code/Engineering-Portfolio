@@ -17,8 +17,10 @@ I take photographs where traffic draws the lines. You leave the shutter open, an
 ## Structure
 
 ```
-index.html          all page content and case files
+index.html          the full portfolio: all page content and case files
+recruiter.html      recruiter view: one scannable page, prints on one sheet
 css/site.css        design tokens first, then styles in page order
+css/recruiter.css   screen and print styles for the recruiter view
 js/projects.js      project dates, fields, milestones and previews
 js/site.js          opening, timeline, path of light, filters, links, fire demo
 fonts/              Bricolage Grotesque and Instrument Sans (SIL Open Font License)
@@ -36,7 +38,12 @@ docs/               screenshots used in this README
 
 **Wildfire demo.** A small cellular automaton on a canvas. A cell can ignite from any of its eight neighbors, with odds set by vegetation, wind and slope. It runs on invented terrain and is a simplified version of the [model in my paper](https://arxiv.org/abs/2510.09708), not the calibrated one.
 
+**Recruiter view.** `recruiter.html` is a separate page with its own address, so it can be shared directly. It has no animation, and its print styles fit it on one Letter or A4 sheet. It repeats facts from `index.html`, so update both when something changes.
+
 ## Design choices
+
+- **Every photograph gets its own presentation:** white print borders for a snapshot and a high-contrast night frame, a dark mat for a photo that would melt into the page, corner marks for the portrait.
+- **One spacing scale** (`--sec`, `--step`, `--in`) sets the gaps between sections, between projects and inside them.
 
 - **Color comes from the photograph:** street shadow, warm white headlights, amber, taillight red, and one cool blue streak.
 - **No invented camera settings.** The image files carry no exposure data, so the captions don't claim any.
@@ -68,6 +75,7 @@ The commit history keeps the earlier designs, starting with one styled as a set 
 | Rev G | December 2026 | Long-exposure redesign |
 | Rev H | December 2026 | Detailed start page: labeled trail chart, project previews, side panel, field guide |
 | Rev J | December 2026 | Rebuilt around my own light trail photographs |
+| Rev K | December 2026 | Layout and photo presentation pass, recruiter view added |
 
 ![Rev F, the technical-drawing design](docs/rev-f.jpg)
 

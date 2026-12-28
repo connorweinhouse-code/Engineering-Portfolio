@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/photo/aero-theatre.jpg" as="image">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.className=matchMedia("(prefers-reduced-motion: reduce)").matches?"js calm":"js live"</script>
+<script>document.documentElement.className=matchMedia("(prefers-reduced-motion: reduce)").matches||innerHeight<520?"js calm":"js live"</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -34,9 +34,10 @@
 <header class="top" id="top">
   <a class="me" href="#intro">Connor Weinhouse</a>
   <nav id="main-nav" aria-label="Sections"><ul>
-    <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#photography">Photography</a></li><li><a href="#contact">Contact</a></li><li class="m-only"><a href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#photography">Photography</a></li><li><a href="#contact">Contact</a></li><li class="m-only m-rec"><a href="recruiter.html">Recruiter view</a></li><li class="m-only"><a href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
   </ul></nav>
   <a class="cv" href="Connor_Weinhouse_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="rec" href="recruiter.html">Recruiter view</a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
   <div class="ruler" id="ruler" aria-hidden="true"><i></i></div>
 </header>
@@ -51,6 +52,7 @@
       <h1 id="intro-title"><span>Connor</span> <span>Weinhouse</span></h1>
       <div class="intro">
         <p class="statement">Electrical and Computer Engineering student, engineer, researcher, and builder. I build, test, and improve real systems.</p>
+        <p class="quick"><a class="btn primary" href="recruiter.html">Recruiter view</a><span>My skills, experience, and projects on one page.</span></p>
         <p class="where">Duke University, class of 2030<br>Durham, NC</p>
       </div>
       <p class="cue"><a href="#timeline">Scroll to lengthen the exposure</a><span>Aero Theatre, Santa Monica. My photograph.</span></p>
@@ -70,7 +72,7 @@
 <section class="sec about" id="about" aria-labelledby="about-title">
   <div class="wrap about-top" data-side="r">
     <h2 id="about-title" class="huge">I like problems I can see up close.</h2>
-    <figure class="im"><img src="img/santorini.jpg" alt="Connor smiling on whitewashed steps in Santorini, with blue church domes and the caldera behind him." width="827" height="1100" loading="lazy"><figcaption>Santorini, Greece.</figcaption></figure>
+    <figure class="im print"><img src="img/santorini.jpg" alt="Connor smiling on whitewashed steps in Santorini, with blue church domes and the caldera behind him." width="827" height="1100" loading="lazy"><figcaption>Santorini, Greece.</figcaption></figure>
     <div class="prose">
         <p>I’m Connor Weinhouse, an Electrical and Computer Engineering student at Duke’s Pratt School of Engineering, concentrating in machine learning. The projects I care about most start with watching someone struggle with a task: a technician kneading blood bags about fifty times a day, a skater weaving around broken glass in a bike lane, a city trying to understand how a fire moved through its hills.</p>
         <p>From there I like the whole loop. I talk to the people doing the work, sketch and model a fix, build it, test it against the constraints that matter, and change it when the data says I’m wrong. That loop has taken me through medical devices, defense hardware documentation, competition robotics, and satellite data.</p>
@@ -82,8 +84,8 @@
     <li class="beat no r" data-side="r" data-dot><div class="b-text"><p class="yr">2023</p><h3>Broken glass in the bike lane</h3><p>A teammate described skating to school through littered bike lanes. That became a Lemelson-MIT InvenTeam, a patent search, two concepts, and a prototype on the streets of Los Angeles.</p><a href="#sweeper">See the sweeper</a></div></li>
     <li class="beat no l" data-side="l" data-dot><div class="b-text"><p class="yr">Summer 2025</p><h3>Built exactly as drawn</h3><p>At Applied Companies I learned that designing a part and documenting it are two different skills. A change to one drawing ripples through the whole set.</p><a href="#applied">See the internship</a></div></li>
     <li class="beat has r" data-side="r" data-dot><div class="b-text"><p class="yr">Fall 2025</p><h3>Fifty bags a day, by hand</h3><p>Watching blood-bank technicians work defined the requirements better than any spec I could have written alone. The device that came out of it is my largest project.</p><a href="#cram">See the CRAM</a></div><figure class="im tall"><img src="media/cram-clinic.jpg" alt="A gloved technician loads a cryo bag into the device in the lab." width="720" height="1280" loading="lazy"></figure></li>
-    <li class="beat no l" data-side="l" data-dot><div class="b-text"><p class="yr">Fall 2025</p><h3>A fire, modeled honestly</h3><p>I tried to reproduce the Palisades Fire with a few local rules. Peer review pushed me to ask how stable my best number really was, and I rewrote the paper around the answer.</p><a href="#wildfire">See the model</a></div></li>
-    <li class="beat has r" data-side="r" data-dot><div class="b-text"><p class="yr">2026</p><h3>Duke</h3><p>I’m studying Electrical and Computer Engineering with a concentration in machine learning, and an intended second major in Computer Science. First stop: an IV pole for hospitalized children.</p><a href="#iv-pole">See the IV pole</a></div><div class="rig"><dl class="callouts"><div><dt>Program, B.S.E.</dt><dd>Electrical &amp; Computer Engineering</dd></div><div><dt>Concentration</dt><dd>Machine learning</dd></div><div><dt>Intended second major</dt><dd>Computer Science</dd></div><div><dt>Class of</dt><dd>2030</dd></div><div><dt>Based</dt><dd>Durham, NC</dd></div></dl><figure class="im"><img src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000" loading="lazy"></figure></div></li>
+    <li class="beat has l" data-side="l" data-dot><div class="b-text"><p class="yr">Fall 2025</p><h3>A fire, modeled honestly</h3><p>I tried to reproduce the Palisades Fire with a few local rules. Peer review pushed me to ask how stable my best number really was, and I rewrote the paper around the answer.</p><a href="#wildfire">See the model</a></div><figure class="im paper"><img src="img/wf-comparison.png" alt="Three panels: observed burn area, predicted burn area, and a comparison of the two." width="1800" height="440" loading="lazy"><figcaption>Observed burn, my model’s burn, and the two compared.</figcaption></figure></li>
+    <li class="beat has r" data-side="r" data-dot><div class="b-text"><p class="yr">2026</p><h3>Duke</h3><p>I’m studying Electrical and Computer Engineering with a concentration in machine learning, and an intended second major in Computer Science. First stop: an IV pole for hospitalized children.</p><a href="#iv-pole">See the IV pole</a></div><div class="rig"><dl class="callouts"><div><dt>Program, B.S.E.</dt><dd>Electrical &amp; Computer Engineering</dd></div><div><dt>Concentration</dt><dd>Machine learning</dd></div><div><dt>Intended second major</dt><dd>Computer Science</dd></div><div><dt>Class of</dt><dd>2030</dd></div><div><dt>Based</dt><dd>Durham, NC</dd></div></dl><figure class="im finder"><img src="img/headshot-hero.jpg" alt="Headshot of Connor Weinhouse in a dark suit and blue tie, smiling in front of a concrete wall." width="800" height="1000" loading="lazy"></figure></div></li>
     </ol>
   </div>
   <div class="wrap next" data-side="l" data-dot>
@@ -95,7 +97,7 @@
   </div>
   <div class="wrap how" id="how" data-side="l">
     <h3>How I work</h3><p class="lead">The same five stages show up in every project. Here is the evidence for each one.</p>
-    <svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H80 L100 60 L110 30 L120 75 L130 60 H280 L300 60 L310 20 L322 80 L334 60 H480 L500 60 L510 34 L520 72 L530 60 H680 L700 60 L710 12 L724 84 L736 60 H880 L900 60 L910 26 L920 76 L930 60 H1000"/></svg>
+    <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 30Q100 0 200 30T400 30T600 30T800 30T1000 30"/><path d="M0 30Q100 0 200 30T400 30T600 30T800 30T1000 30"/></svg>
     <ol class="stages"><li><h4><span>Research</span>Watch the work</h4><p>Studied how technicians resuspend cryo by hand. Ran a patent search before designing the bike-lane sweeper.</p><a href="#cram-problem">CRAM workflow</a></li><li><h4><span>Design</span>Model it</h4><p>Rack-and-pinion roller carriage in CAD. 90+ SolidWorks drawings under change control.</p><a href="#applied">Applied Companies</a></li><li><h4><span>Prototype</span>Build it</h4><p>A bench CRAM unit before the lab pilot. Two competition robots for FTC Team 19198.</p><a href="#robotics">Robotics</a></li><li><h4><span>Test</span>Measure it</h4><p>5 of 5 cryo pools met QC. The wildfire model was run 30 times per parameter set.</p><a href="#cram-test">QC results</a></li><li><h4><span>Iterate</span>Revise it</h4><p>When reanalysis gave a median F1 of 0.603, I rewrote the wildfire paper around the uncertainty.</p><a href="#wf-uncertainty">Wildfire revision</a></li></ol>
   </div>
 </section>
@@ -512,10 +514,10 @@
 <section class="photos" id="photography" aria-labelledby="photos-title">
   <div class="wrap p-head" data-side="l" data-dot><h2 class="huge" id="photos-title">Letting traffic draw the lines</h2><p class="lead">Mostly long exposures around Los Angeles. You leave the shutter open, and what was only passing through stays in the picture.</p></div>
   <figure class="bleed" id="pch"><img src="img/photo/pch-dusk.jpg" alt="Long exposure at dusk from a coastal bluff: Pacific Coast Highway traffic streaks in red and white along the beach below dark mountains and an orange horizon." width="1800" height="1200" loading="lazy"></figure>
-  <div class="wrap"><p class="cap"><b>1 of 3</b> Pacific Coast Highway at dusk, long exposure.</p>
+  <div class="wrap"><p class="cap"><b>1 of 3</b><strong>Pacific Coast Highway at dusk</strong>Long exposure.</p>
   <div class="frames" data-side="l">
-    <figure class="im f2"><img src="img/photo/bench-exposure.jpg" alt="A translucent figure seated on a concrete bench on a bluff at twilight, looking out over the ocean under a crescent moon." width="1800" height="1200" loading="lazy"><figcaption><b>2 of 3</b> Bench at twilight, multiple exposure.</figcaption></figure>
-    <figure class="im f3"><img src="img/photo/aero-theatre.jpg" alt="The Aero Theatre's neon marquee advertising Kurosawa's Throne of Blood at night, with red and white car light trails in the street." width="1800" height="1391" loading="lazy"><figcaption><b>3 of 3</b> Aero Theatre, Santa Monica. The trails at the top of this page come from this frame.</figcaption></figure>
+    <figure class="im f2"><div class="mount"><img src="img/photo/bench-exposure.jpg" alt="A translucent figure seated on a concrete bench on a bluff at twilight, looking out over the ocean under a crescent moon." width="1800" height="1200" loading="lazy"></div><figcaption><b>2 of 3</b><strong>Bench at twilight</strong>Multiple exposure.</figcaption></figure>
+    <figure class="im f3"><div class="border"><img src="img/photo/aero-theatre.jpg" alt="The Aero Theatre's neon marquee advertising Kurosawa's Throne of Blood at night, with red and white car light trails in the street." width="1800" height="1391" loading="lazy"></div><figcaption><b>3 of 3</b><strong>Aero Theatre, Santa Monica</strong>Long exposure. The trails at the top of this page come from this frame.</figcaption></figure>
   </div>
   <div class="off" id="beyond" data-side="r"><h3>Off the clock</h3><p class="lead">Every assembly has a parts list. Here’s mine.</p><dl><div><dt>Chalk bag</dt><dd>Bouldering. Every problem is a design review with gravity. <span>Indoor</span></dd></div><div><dt>Surfboard, skis</dt><dd>Surfing in the summer, skiing in the winter. Both are fluid dynamics you can feel. <span>Ocean / alpine</span></dd></div><div><dt>Backpack, 1 ea.</dt><dd>Backpacking, especially in the national parks. <span>Backcountry</span></dd></div><div><dt>Camera, tripod</dt><dd>Long exposures and night photography. <span>After dark</span></dd></div><div><dt>Glove, racquet, barbell</dt><dd>Baseball, tennis, and lifting, plus any new sport a friend will teach me. <span>Field / gym</span></dd></div><div><dt>LEGO bricks, qty ∞</dt><dd>Still the fastest way to test an idea. Robotics is the grown-up version. <span>Desk</span></dd></div><div><dt>Classic rock</dt><dd>Loud enough to CAD to. <span>Studio</span></dd></div><div><dt>Philosophy shelf</dt><dd>Philosophy books, for the questions engineering doesn’t answer. <span>Reading chair</span></dd></div><div><dt>Kitchen</dt><dd>Cooking. Recipes are procedures; tasting is testing. <span>Kitchen</span></dd></div><div><dt>Fire-science reading</dt><dd>Yes, the wildfire paper also counts as a hobby. <span>Everywhere</span></dd></div></dl></div></div>
 </section>
@@ -543,7 +545,7 @@
   </div>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>Connor Weinhouse, Duke ECE ’30</span><span>Rev J, December 2026</span><a href="#intro">Back to the start</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Connor Weinhouse, Duke ECE ’30</span><span>Rev K, December 2026</span><a href="#intro">Back to the start</a></div></footer>
 <script src="js/projects.js"></script>
 <script src="js/site.js"></script>
 </body>

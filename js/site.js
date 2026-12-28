@@ -2,7 +2,7 @@
   "use strict";
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, live = !reduce;
+  var root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, live = root.classList.contains("live");
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v){ v = clamp(v); return v*v*(3-2*v); }
@@ -63,7 +63,7 @@
     if(live){ var c = chart.getBoundingClientRect(), f = cFoot.getBoundingClientRect(); Y0 = W < 801 ? cHead.getBoundingClientRect().bottom - c.top + 6 : 84; Y1 = f.top - c.top - 26; }
     else { Y0 = 10; Y1 = H - 30; }
     svg.setAttribute("viewBox", "0 0 "+W+" "+H); svg.textContent = "";
-    var named = W >= 860, img = $("img", photo), pos = getComputedStyle(img).objectPosition.split(" ").map(parseFloat);
+    var named = W >= 800, img = $("img", photo), pos = getComputedStyle(img).objectPosition.split(" ").map(parseFloat);
     var ph = photo.clientHeight || innerHeight, k = Math.max(W/IMG.w, ph/IMG.h), ox = (W-IMG.w*k)*pos[0]/100, oy = (ph-IMG.h*k)*pos[1]/100;
     gridG = el("g", {});
     for(var m=0; m<END; m++){
@@ -182,12 +182,12 @@
   function layout(){
     var top = main.getBoundingClientRect().top, mw = main.clientWidth, mh = main.offsetHeight, small = mw < 801;
     var w = $(".work > .wrap"), r = w.getBoundingClientRect(), cs = getComputedStyle(w), L = r.left + parseFloat(cs.paddingLeft), Rr = r.right - parseFloat(cs.paddingRight), g = (parseFloat(cs.paddingRight))*.5;
-    var xl = small ? 21 : L-g, xr = small ? 21 : Rr+g, way = [], dots = [], last = 0;
+    var xl = small ? 18 : L-g, xr = small ? 18 : Rr+g, way = [], dots = [], last = 0;
     function add(x, y){ if(y > last + 30){ way.push([x,y]); last = y; return true; } }
-    add(small ? 21 : xr, intro.offsetHeight + 20);
-    $$("[data-side]", main).concat([$("#pch")]).map(function(e){ var b = e.getBoundingClientRect(); return {e:e, t:b.top-top, b:b.bottom-top}; })
+    add(small ? 18 : xr, intro.offsetHeight + 20);
+    $$("[data-side]", main).concat([$("#pch")]).map(function(e){ var b = e.getBoundingClientRect(); return {e:e, t:b.top-top, b:b.bottom-top, l:b.left}; })
       .filter(function(o){ return o.b - o.t > 40; }).sort(function(a,b){ return a.t-b.t; }).forEach(function(o){
-        if(o.e.id === "pch"){ last = o.t; if(!small) add(mw*.012, o.b - 6); return; }   // leaves the photo where the real road does
+        if(o.e.id === "pch"){ last = o.t; if(!small) add(o.l + 14, o.b - 6); return; }   // leaves the photo where the real road does
         var x = o.e.dataset.side === "l" ? xl : xr;
         if(add(x, o.t + 22) && o.e.hasAttribute("data-dot")) dots.push([x, o.t+22]);
         if(o.e.hasAttribute("data-end")) return;
@@ -207,7 +207,7 @@
     pathSvg.textContent = ""; pathSvg.setAttribute("viewBox", "0 0 "+mw+" "+mh); pathSvg.style.height = mh+"px";
     var gr = el("linearGradient", {id:"pg", gradientUnits:"userSpaceOnUse", x1:0, y1:pts[0][1], x2:0, y2:last}, el2("defs", {}));
     [[0,"#F2503C"],[.28,"#FFB45A"],[.62,"#FFE6BC"],[1,"#FFE6BC"]].forEach(function(s){ el("stop", {offset:s[0], "stop-color":s[1]}, gr); });
-    var strokes = [[d2,"#F2503C",1.3,.75],[d,"url(#pg)",small?9:16,.10],[d,"url(#pg)",small?4:6,.22],[d,"url(#pg)",small?1.6:2.1,1]].map(function(s){ return el2("path", {d:s[0], stroke:s[1], "stroke-width":s[2], "stroke-opacity":s[3], "stroke-dasharray":(total+60)+" "+(total+60)}); });
+    var strokes = [[d2,"#F2503C",1,.6],[d,"url(#pg)",small?8:14,.07],[d,"url(#pg)",small?3.5:5,.18],[d,"url(#pg)",small?1.4:1.8,.95]].map(function(s){ return el2("path", {d:s[0], stroke:s[1], "stroke-width":s[2], "stroke-opacity":s[3], "stroke-dasharray":(total+60)+" "+(total+60)}); });
     P = {pts:pts, len:len, total:total, strokes:strokes, last:-1, H:mh,
       dots:dots.map(function(q){ var x = q[0] + Math.sin(q[1]/190)*(small?3:7); return {y:q[1], e:el2("circle", {cx:x, cy:q[1], r:small?4.5:6, fill:"#0E1017", stroke:"#FFB45A", "stroke-width":2})}; }),
       halo:el2("circle", {r:small?9:15, fill:"#FFE6BC", opacity:.16}), tip:el2("circle", {r:small?3:4, fill:"#FFF6E6"})};
@@ -273,7 +273,7 @@
   function pad(){ return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; }
   function align(t, jump){
     moved = false;
-    t.scrollIntoView({block:"start", behavior: jump || reduce ? "instant" : "smooth"});
+    t.scrollIntoView({block:"start", behavior: jump || !live ? "instant" : "smooth"});
     (jump ? [350,1100,2200] : [1100,2200]).forEach(function(ms){
       setTimeout(function(){
         if(!moved && Math.abs(t.getBoundingClientRect().top - pad()) > 6) t.scrollIntoView({block:"start", behavior:"instant"});
