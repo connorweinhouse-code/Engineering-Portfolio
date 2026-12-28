@@ -30,7 +30,7 @@ var PROJECTS = [
    result:"13 volunteer tutors, 20+ students", stat:["13","volunteer tutors"]},
   {id:"applied", title:"Applied Companies internship", start:"2025-06", end:"2025-08", fields:["mech","aero"],
    summary:"Fabrication documents, model cleanup, and engineering changes for military climate-control units across four defense programs.",
-   role:"Engineering intern, aerospace and mechanical", tools:"SolidWorks, ECNs, fabrication lists, model simplification",
+   role:"Mechanical engineering intern", tools:"SolidWorks, ECNs, fabrication lists, model simplification",
    result:"14 design errors caught, 90+ drawings", stat:["90+","SolidWorks drawings"]},
   {id:"cram", title:"CRAM blood-product device", start:"2025-09", fields:["bio","mech"], marks:[["2026-10","Presented at AABB 2026"]],
    summary:"A motorized roller that replaces manual blood-bag massaging in cryo production. Piloted at the UCLA Blood & Platelet Center.",
